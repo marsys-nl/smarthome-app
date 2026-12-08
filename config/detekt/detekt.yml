@@ -1,14 +1,19 @@
 config:
-  validation: true
-  warningsAsErrors: true
-  checkExhaustiveness: false
-  excludes: []
-
-processors:
-  active: true
+    validation: true
+    warningsAsErrors: true
+    checkExhaustiveness: false
+    # when writing own rules with new properties, exclude the property path e.g.: ['my_rule_set', '.*>.*>[my_property]']
+    excludes: []
 
 console-reports:
-  active: true
+    active: true
+    exclude:
+#     - 'ProjectStatisticsReport'
+#     - 'ComplexityReport'
+#     - 'NotificationReport'
+#     - 'IssuesReport'
+#     - 'FileBasedIssuesReport'
+#     - 'LiteIssuesReport'
 
 comments:
     AbsentOrWrongFileLicense:
@@ -40,9 +45,10 @@ Compose:
 naming:
     FunctionNameMaxLength:
         maximumFunctionNameLength: 40
-        ignoreAnnotated: ['Preview', 'PreviewLocales', 'Test']
+        ignoreAnnotated: [ 'Preview', 'PreviewLocales', 'Test' ]
+        excludes: [ '**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**' ]
     FunctionNaming:
-        ignoreAnnotated: ['Composable']
+        ignoreAnnotated: [ 'Composable' ]
     ObjectPropertyNaming:
         privatePropertyPattern: '[A-Za-z][_A-Za-z0-9]*'
     TopLevelPropertyNaming:
@@ -51,10 +57,6 @@ naming:
         minimumVariableNameLength: 3
     VariableNaming:
         privateVariablePattern: '[a-z][A-Za-z0-9]*'
-
-performance:
-    CouldBeSequence:
-        allowedOperations: 2
 
 potential-bugs:
     CastNullableToNonNullableType:
@@ -66,9 +68,13 @@ potential-bugs:
         allowSingleParamUse: false
         ignoreArgumentsMatchingNames: false
 
-style:
+standard-library:
     AlsoCouldBeApply:
         active: false
+    CouldBeSequence:
+        allowedOperations: 2
+
+style:
     BracesOnIfStatements:
         singleLine: 'necessary'
         multiLine: 'always'
@@ -82,14 +88,14 @@ style:
         includeLineWrapping: true
     ForbiddenComment:
         comments:
-          - reason: 'Forbidden FIXME todo marker in comment, please fix the problem.'
-            value: 'FIXME:'
-          - reason: 'Forbidden STOPSHIP todo marker in comment, please address the problem before shipping the code.'
-            value: 'STOPSHIP:'
-          - reason: 'Forbidden TODO todo marker in comment, please do the changes.'
-            value: 'TODO:'
-          - reason: 'Use @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) instead.'
-            value: '^private$'
+            - reason: 'Forbidden FIXME todo marker in comment, please fix the problem.'
+              value: 'FIXME:'
+            - reason: 'Forbidden STOPSHIP todo marker in comment, please address the problem before shipping the code.'
+              value: 'STOPSHIP:'
+            - reason: 'Forbidden TODO todo marker in comment, please do the changes.'
+              value: 'TODO:'
+            - reason: 'Use @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) instead.'
+              value: '^private$'
     ForbiddenSuppress:
         active: false
     MagicNumber:
@@ -97,6 +103,8 @@ style:
         ignoreRanges: true
     MaxChainedCallsOnSameLine:
         maxChainedCalls: 3
+    OneTopLevelClassOrObjectPerFile:
+        active: false
     UnnecessaryParentheses:
         allowForUnclearPrecedence: true
     UnusedPrivateFunction:
