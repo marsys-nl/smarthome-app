@@ -3,7 +3,6 @@ package network.marsys.smarthome.shared.feature.dashboard.sections
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -153,7 +152,6 @@ private fun QuickControlSectionLoadingContent(
             message = stringResource(Res.string.quick_control_loading_description),
         )
 
-        @OptIn(ExperimentalGridApi::class)
         Grid(
             modifier = Modifier
                 .padding(top = 16.dp)
@@ -352,7 +350,6 @@ private fun QuickControlSectionEntities(
     identifiers: ImmutableList<EntityIdentifier>,
     onAction: (DashboardScreenAction) -> Unit,
 ) {
-    @OptIn(ExperimentalGridApi::class)
     Grid(
         config = dashboardSectionGridConfig,
     ) {

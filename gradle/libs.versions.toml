@@ -1,14 +1,14 @@
 [versions]
 # year = major, month = minor
 # major * 100000, minor * 1000, patch * 1
-smarthome-app-code = "2611001"
-smarthome-app-name = "2026.11-SNAPSHOT"
+smarthome-app-code = "2612001"
+smarthome-app-name = "2026.12-SNAPSHOT"
 
-smarthome-domain = "2026.11-SNAPSHOT"
-smarthome-api = "2026.11-SNAPSHOT"
+smarthome-api = "2026.12.1"
+smarthome-domain = "2026.12.1-K2.4"
 
 android-gradle-plugin = "9.5.3"
-android-sdk-compile = "37"
+android-sdk-compile = "37.2"
 android-sdk-min = "31"
 android-sdk-target = "37"
 

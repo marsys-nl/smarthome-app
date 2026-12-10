@@ -14,7 +14,6 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -140,7 +139,6 @@ private fun ZonesSectionLoadingContent(
             message = stringResource(Res.string.zones_loading_description),
         )
 
-        @OptIn(ExperimentalGridApi::class)
         Grid(
             modifier = Modifier
                 .padding(top = 16.dp)
@@ -277,7 +275,6 @@ private fun ZonesSectionLoadedContent(
     onAction: (DashboardScreenAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    @OptIn(ExperimentalGridApi::class)
     Grid(
         modifier = modifier,
         config = dashboardSectionGridConfig,

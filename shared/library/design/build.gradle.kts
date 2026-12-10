@@ -12,9 +12,18 @@ version = libs.versions.smarthome.app.name.get()
 kotlin {
     jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
+    val sdk = libs.versions.android.sdk.compile.get().split(".")
     android {
         namespace = "$group"
-        compileSdk = libs.versions.android.sdk.compile.get().toInt()
+
+        compileSdk {
+            version = release(sdk.first().toInt()) {
+                sdk.getOrNull(1)
+                    ?.toInt()
+                    ?.let { minorApiLevel = it }
+            }
+        }
+
         minSdk = libs.versions.android.sdk.min.get().toInt()
 
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true

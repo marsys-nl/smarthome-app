@@ -12,7 +12,7 @@ inline fun <C : Capability<*, *>> Entity.ifPresent(
     query: Capability.Query<C>,
     block: @Composable (C) -> Unit,
 ): Unit = block.invoke(
-    state.get(query = query)
+    state.get(query = query)?.value
         ?: return,
 )
 
@@ -28,7 +28,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>> Entity.ifPresent(
 
     if (result1 == null || result2 == null) return
 
-    block.invoke(result1, result2)
+    block.invoke(result1.value, result2.value)
 }
 
 @Composable
@@ -43,7 +43,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>> Entity.ifPresent(
 
     if (result1 == null) return
 
-    block.invoke(result1, result2)
+    block.invoke(result1.value, result2?.value)
 }
 
 @Composable
@@ -58,7 +58,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>> Entity.ifPresent(
 
     if (result1 == null && result2 == null) return
 
-    block.invoke(result1, result2)
+    block.invoke(result1?.value, result2?.value)
 }
 
 @Composable
@@ -75,7 +75,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>>
 
     if (result1 == null || result2 == null || result3 == null) return
 
-    block.invoke(result1, result2, result3)
+    block.invoke(result1.value, result2.value, result3.value)
 }
 
 @Composable
@@ -92,7 +92,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>>
 
     if (result1 == null || result2 == null) return
 
-    block.invoke(result1, result2, result3)
+    block.invoke(result1.value, result2.value, result3?.value)
 }
 
 @Composable
@@ -109,7 +109,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>>
 
     if (result1 == null) return
 
-    block.invoke(result1, result2, result3)
+    block.invoke(result1.value, result2?.value, result3?.value)
 }
 
 @Composable
@@ -126,7 +126,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>>
 
     if (result1 == null && result2 == null && result3 == null) return
 
-    block.invoke(result1, result2, result3)
+    block.invoke(result1?.value, result2?.value, result3?.value)
 }
 
 @Composable
@@ -145,7 +145,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>,
 
     if (result1 == null || result2 == null || result3 == null || result4 == null) return
 
-    block.invoke(result1, result2, result3, result4)
+    block.invoke(result1.value, result2.value, result3.value, result4.value)
 }
 
 @Composable
@@ -164,7 +164,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>,
 
     if (result1 == null || result2 == null || result3 == null) return
 
-    block.invoke(result1, result2, result3, result4)
+    block.invoke(result1.value, result2.value, result3.value, result4?.value)
 }
 
 @Composable
@@ -183,7 +183,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>,
 
     if (result1 == null || result2 == null) return
 
-    block.invoke(result1, result2, result3, result4)
+    block.invoke(result1.value, result2.value, result3?.value, result4?.value)
 }
 
 @Composable
@@ -202,7 +202,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>,
 
     if (result1 == null) return
 
-    block.invoke(result1, result2, result3, result4)
+    block.invoke(result1.value, result2?.value, result3?.value, result4?.value)
 }
 
 @Composable
@@ -221,7 +221,7 @@ inline fun <C1 : Capability<*, *>, C2 : Capability<*, *>, C3 : Capability<*, *>,
 
     if (result1 == null && result2 == null && result3 == null && result4 == null) return
 
-    block.invoke(result1, result2, result3, result4)
+    block.invoke(result1?.value, result2?.value, result3?.value, result4?.value)
 }
 
 data class OptionalQuery<C : Capability<*, *>>(

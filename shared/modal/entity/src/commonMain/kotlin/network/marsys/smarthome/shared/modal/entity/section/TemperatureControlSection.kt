@@ -84,7 +84,7 @@ internal fun TemperatureControlSection(
     onAction: (EntityDetailModalAction) -> Unit,
     modifier: Modifier = Modifier,
     range: ClosedRange<Quantity<Dimension.Temperature>> =
-        targetTemperature?.range ?: 0.celsius..50.celsius,
+        targetTemperature?.configuration?.range ?: 0.celsius..50.celsius,
     colors: TemperatureGaugeColors = TemperatureGaugeDefaults.colors(),
 ) {
     Column(
@@ -323,7 +323,7 @@ private fun ThermostatTargetTemperature(
 ) {
     QuantityControl(
         quantity = targetTemperature.current,
-        range = targetTemperature.range,
+        range = targetTemperature.configuration.range,
         onQuantityChange = {
             onAction.invoke(
                 EntityDetailModalAction.AdjustTargetTemperature(
@@ -334,7 +334,7 @@ private fun ThermostatTargetTemperature(
         },
         modifier = modifier,
         strategy = temperatureQuantityControlStrategy(
-            range = targetTemperature.range,
+            range = targetTemperature.configuration.range,
         ),
     )
 }
@@ -551,11 +551,12 @@ private object TemperatureControlSectionPreviewData {
         targetTemperature: TargetTemperature = target(),
         mode: ThermostatMode = mode(),
     ): ThermostatStatus = ThermostatStatus(
-        current = ThermostatStatus.compute(
-            onOff = OnOff(current = true),
-            mode = mode,
-            targetTemperature = targetTemperature.current,
-            currentTemperature = measureTemperature.current,
-        ),
+        current = ThermostatStatus.Status.Idle,
+//            ThermostatStatus.compute(
+//                onOff = OnOff(current = true),
+//                mode = mode,
+//                targetTemperature = targetTemperature.current,
+//                currentTemperature = measureTemperature.current,
+//            ),
     )
 }

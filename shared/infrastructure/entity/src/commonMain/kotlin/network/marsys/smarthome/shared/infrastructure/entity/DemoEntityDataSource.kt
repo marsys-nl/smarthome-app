@@ -156,7 +156,7 @@ internal class DemoEntityDataSource(
                                 replacement = thermostat.update {
                                     it.updateWith(
                                         capability = MeasureTemperature(
-                                            current = adjusted.coerceIn(target.range),
+                                            current = adjusted.coerceIn(target.configuration.range),
                                             context = Thermostat.TemperatureType.Current,
                                         ),
                                     )
@@ -194,19 +194,20 @@ internal class DemoEntityDataSource(
             simulations.remove(entity.identifier)
         }
 
-        val capabilities: List<Capability<*, *>> = when (val control = coverState.control) {
-            is Cover.Control.WithPosition -> determineUpdatedCapabilitiesWithPosition(
-                movement = movement.value,
-                position = control.position.value,
-                action = action,
-            )
-
-            is Cover.Control.WithoutPosition -> determineUpdatedCapabilitiesWithoutPosition(
-                movement = movement.value,
-                opened = control.opened.value,
-                action = action,
-            )
-        }
+        val capabilities: List<Capability<*, *>> = listOf()
+//            when (val control = coverState.control) {
+//                is Cover.Control.WithPosition -> determineUpdatedCapabilitiesWithPosition(
+//                    movement = movement.value,
+//                    position = control.position.value,
+//                    action = action,
+//                )
+//
+//                is Cover.Control.WithoutPosition -> determineUpdatedCapabilitiesWithoutPosition(
+//                    movement = movement.value,
+//                    opened = control.opened.value,
+//                    action = action,
+//                )
+//            }
 
         entities.replace(
             replacement = entity.update { state ->
