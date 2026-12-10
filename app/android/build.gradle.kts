@@ -14,7 +14,16 @@ kotlin {
 android {
     namespace = "$group"
 
-    compileSdk = libs.versions.android.sdk.compile.get().toInt()
+    val sdk = libs.versions.android.sdk.compile.get().split(".")
+
+    compileSdk {
+        version = release(sdk.first().toInt()) {
+            sdk.getOrNull(1)
+                ?.toInt()
+                ?.let { minorApiLevel = it }
+        }
+    }
+
     defaultConfig {
         applicationId = "$group"
 

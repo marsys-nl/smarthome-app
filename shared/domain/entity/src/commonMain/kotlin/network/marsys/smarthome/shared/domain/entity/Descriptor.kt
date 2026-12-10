@@ -347,30 +347,16 @@ val Thermostat.State.Known.descriptor: Descriptor
  */
 
 val Cover.Control.descriptor: Descriptor
-    get() = when (this) {
-        is Cover.Control.WithPosition -> descriptor
-        is Cover.Control.WithoutPosition -> descriptor
-    }
-
-val Cover.Control.WithPosition.descriptor: Descriptor
     get() {
         val movement = movement
+        val position = position
 
         return when {
-            movement is Capability.Present<*> && movement.value.current != Direction.Idle ->
+            movement is Capability.Available<*> && movement.value.current != Direction.Idle ->
                 movement.descriptor
 
-            else -> position.descriptor
-        }
-    }
-
-val Cover.Control.WithoutPosition.descriptor: Descriptor
-    get() {
-        val movement = movement
-
-        return when {
-            movement is Capability.Present<*> && movement.value.current != Direction.Idle ->
-                movement.descriptor
+            position is Capability.Available<*> ->
+                position.descriptor
 
             else -> opened.descriptor
         }

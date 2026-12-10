@@ -15,6 +15,7 @@ import network.marsys.smarthome.domain.capability.Position
 import network.marsys.smarthome.domain.capability.ScheduledMode
 import network.marsys.smarthome.domain.capability.TargetTemperature
 import network.marsys.smarthome.domain.capability.ThermostatMode
+import network.marsys.smarthome.domain.capability.ThermostatStatus
 import network.marsys.smarthome.domain.capability.WindowDetection
 import network.marsys.smarthome.domain.entity.Blind
 import network.marsys.smarthome.domain.entity.Camera
@@ -30,6 +31,7 @@ import network.marsys.smarthome.domain.entity.SmartLock
 import network.marsys.smarthome.domain.entity.SmartPlug
 import network.marsys.smarthome.domain.entity.Speaker
 import network.marsys.smarthome.domain.entity.Thermostat
+import network.marsys.smarthome.domain.entity.Thermostat.TemperatureType
 import network.marsys.smarthome.domain.unit.celsius
 import network.marsys.smarthome.domain.unit.percent
 import network.marsys.smarthome.domain.zone.Zone
@@ -148,8 +150,9 @@ object DemoData {
             state = Thermostat.State.Known(
                 onOff = required(OnOff(current = false)),
                 mode = required(ThermostatMode(current = ThermostatMode.Mode.Heat)),
+                status = required(ThermostatStatus(current = ThermostatStatus.Status.Off)),
                 temperatures = Thermostat.Temperatures(
-                    current = required(MeasureTemperature(current = 18.celsius)),
+                    current = required(MeasureTemperature(current = 18.celsius) with TemperatureType.Current),
                     target = required(TargetTemperature(current = 22.celsius)),
                 ),
             ),
@@ -163,8 +166,9 @@ object DemoData {
             state = Thermostat.State.Known(
                 onOff = required(OnOff(current = true)),
                 mode = required(ThermostatMode(current = ThermostatMode.Mode.Auto)),
+                status = required(ThermostatStatus(current = ThermostatStatus.Status.Heating)),
                 temperatures = Thermostat.Temperatures(
-                    current = required(MeasureTemperature(current = 18.celsius)),
+                    current = required(MeasureTemperature(current = 18.celsius) with TemperatureType.Current),
                     target = required(TargetTemperature(current = 22.celsius)),
                 ),
             ),
@@ -180,13 +184,16 @@ object DemoData {
                 mode = required(
                     value = ThermostatMode(
                         current = ThermostatMode.Mode.Heat,
-                        supported = setOf(
-                            ThermostatMode.Mode.Heat,
+                        configuration = ThermostatMode.Configuration(
+                            supported = setOf(
+                                ThermostatMode.Mode.Heat,
+                            ),
                         ),
                     ),
                 ),
+                status = required(ThermostatStatus(current = ThermostatStatus.Status.Heating)),
                 temperatures = Thermostat.Temperatures(
-                    current = required(MeasureTemperature(current = 19.celsius)),
+                    current = required(MeasureTemperature(current = 19.celsius) with TemperatureType.Current),
                     target = required(TargetTemperature(current = 21.celsius)),
                 ),
                 childLock = optional(ChildLock(current = true)),
@@ -223,8 +230,9 @@ object DemoData {
                 key = TranslationKey("blind.living-room"),
             ),
             state = Blind.State.Known(
-                control = Cover.Control.WithPosition(
-                    position = required(Position(current = 0.percent)),
+                control = Cover.Control(
+                    opened = required(Opened(current = false)),
+                    position = optional(Position(current = 0.percent)),
                     movement = optional(Movement(current = Movement.Direction.Idle)),
                 ),
             ),
@@ -236,7 +244,7 @@ object DemoData {
                 key = TranslationKey("blind.office"),
             ),
             state = Blind.State.Known(
-                control = Cover.Control.WithoutPosition(
+                control = Cover.Control(
                     opened = required(Opened(current = false)),
                 ),
             ),
@@ -248,8 +256,9 @@ object DemoData {
                 key = TranslationKey("shutter.main-bedroom"),
             ),
             state = Shutter.State.Known(
-                control = Cover.Control.WithPosition(
-                    position = required(Position(current = 50.percent)),
+                control = Cover.Control(
+                    opened = required(Opened(current = true)),
+                    position = optional(Position(current = 50.percent)),
                 ),
             ),
             zone = zone("zone.bedroom"),
@@ -260,7 +269,7 @@ object DemoData {
                 key = TranslationKey("curtain.kitchen"),
             ),
             state = Curtain.State.Known(
-                control = Cover.Control.WithoutPosition(
+                control = Cover.Control(
                     opened = required(Opened(current = true)),
                     movement = optional(Movement(current = Movement.Direction.Idle)),
                 ),
