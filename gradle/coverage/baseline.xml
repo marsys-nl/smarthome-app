@@ -807,19 +807,19 @@
 </class>
 <class name="network/marsys/smarthome/shared/domain/entity/EntityKt" sourcefilename="Entity.kt">
 <method name="update" desc="(Lnetwork/marsys/smarthome/domain/entity/Entity;Lkotlin/jvm/functions/Function1;)Lnetwork/marsys/smarthome/domain/entity/Entity;">
-<counter type="INSTRUCTION" missed="17" covered="0"/>
-<counter type="BRANCH" missed="2" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
+<counter type="INSTRUCTION" missed="2" covered="15"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="1" covered="2"/>
 </method>
 <method name="copyWithState" desc="(Lnetwork/marsys/smarthome/domain/entity/Entity;Lnetwork/marsys/smarthome/domain/entity/Entity$State;)Lnetwork/marsys/smarthome/domain/entity/Entity;">
-<counter type="INSTRUCTION" missed="140" covered="0"/>
-<counter type="BRANCH" missed="11" covered="0"/>
-<counter type="LINE" missed="12" covered="0"/>
+<counter type="INSTRUCTION" missed="96" covered="44"/>
+<counter type="BRANCH" missed="8" covered="3"/>
+<counter type="LINE" missed="8" covered="4"/>
 </method>
-<counter type="INSTRUCTION" missed="157" covered="0"/>
-<counter type="BRANCH" missed="13" covered="0"/>
-<counter type="LINE" missed="15" covered="0"/>
-<counter type="METHOD" missed="2" covered="0"/>
+<counter type="INSTRUCTION" missed="98" covered="59"/>
+<counter type="BRANCH" missed="9" covered="4"/>
+<counter type="LINE" missed="9" covered="6"/>
+<counter type="METHOD" missed="0" covered="2"/>
 </class>
 <class name="network/marsys/smarthome/shared/domain/entity/FixedUnits" sourcefilename="Descriptor.kt">
 <method name="displayFor-LRDsOJo" desc="(J)Lnetwork/marsys/smarthome/shared/domain/entity/TimeAgoDisplay;">
@@ -1129,24 +1129,24 @@
 <counter type="LINE" missed="160" covered="0"/>
 </sourcefile>
 <sourcefile name="Entity.kt">
-<line nr="17" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="18" mi="12" ci="0" mb="2" cb="0"/>
+<line nr="17" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="12" mb="1" cb="1"/>
 <line nr="19" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="23" mi="17" ci="0" mb="11" cb="0"/>
-<line nr="24" mi="12" ci="0" mb="0" cb="0"/>
+<line nr="23" mi="7" ci="10" mb="8" cb="3"/>
+<line nr="24" mi="0" ci="12" mb="0" cb="0"/>
 <line nr="25" mi="11" ci="0" mb="0" cb="0"/>
 <line nr="26" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="27" mi="11" ci="0" mb="0" cb="0"/>
-<line nr="28" mi="11" ci="0" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="11" mb="0" cb="0"/>
 <line nr="29" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="30" mi="11" ci="0" mb="0" cb="0"/>
 <line nr="31" mi="11" ci="0" mb="0" cb="0"/>
 <line nr="32" mi="11" ci="0" mb="0" cb="0"/>
 <line nr="33" mi="10" ci="0" mb="0" cb="0"/>
-<line nr="34" mi="11" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="157" covered="0"/>
-<counter type="BRANCH" missed="13" covered="0"/>
-<counter type="LINE" missed="15" covered="0"/>
+<line nr="34" mi="0" ci="11" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="98" covered="59"/>
+<counter type="BRANCH" missed="9" covered="4"/>
+<counter type="LINE" missed="9" covered="6"/>
 </sourcefile>
 <sourcefile name="Zone.kt">
 <line nr="6" mi="31" ci="0" mb="6" cb="0"/>
@@ -1168,11 +1168,11 @@
 <counter type="BRANCH" missed="6" covered="0"/>
 <counter type="LINE" missed="15" covered="0"/>
 </sourcefile>
-<counter type="INSTRUCTION" missed="1064" covered="0"/>
-<counter type="BRANCH" missed="88" covered="0"/>
-<counter type="LINE" missed="190" covered="0"/>
-<counter type="METHOD" missed="67" covered="0"/>
-<counter type="CLASS" missed="32" covered="0"/>
+<counter type="INSTRUCTION" missed="1005" covered="59"/>
+<counter type="BRANCH" missed="84" covered="4"/>
+<counter type="LINE" missed="184" covered="6"/>
+<counter type="METHOD" missed="65" covered="2"/>
+<counter type="CLASS" missed="31" covered="1"/>
 </package>
 <package name="network/smarthome/shared/library">
 <class name="network/smarthome/shared/library/ComposableSingletons$SmartHomeAppKt" sourcefilename="SmartHomeApp.kt">
@@ -3403,109 +3403,27 @@
 <counter type="METHOD" missed="43" covered="0"/>
 <counter type="CLASS" missed="40" covered="0"/>
 </package>
-<package name="network/marsys/smarthome/shared/application/hub/di">
-<class name="network/marsys/smarthome/shared/application/hub/di/ApplicationHubModuleKt" sourcefilename="ApplicationHubModule.kt">
-<method name="applicationHubModule$lambda$0" desc="(Lorg/koin/core/module/Module;)Lkotlin/Unit;">
-<counter type="INSTRUCTION" missed="64" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="9" covered="0"/>
-</method>
-<method name="applicationHubModule$lambda$0$2" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/application/hub/SmartHomeSession;">
-<counter type="INSTRUCTION" missed="19" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="5" covered="0"/>
-</method>
-<method name="getApplicationHubModule" desc="()Lorg/koin/core/module/Module;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="applicationHubModule$lambda$0$4" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/application/hub/ObserveConnectionUseCaseImpl;">
-<counter type="INSTRUCTION" missed="5" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<method name="applicationHubModule$lambda$0$0" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/application/hub/SyncRequiredHandler;">
-<counter type="INSTRUCTION" missed="5" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<method name="applicationHubModule$lambda$0$1" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/application/hub/CapabilityUpdatedHandler;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
-</method>
-<method name="applicationHubModule$lambda$0$3" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/application/hub/EstablishConnectionUseCaseImpl;">
-<counter type="INSTRUCTION" missed="5" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<counter type="INSTRUCTION" missed="112" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="24" covered="0"/>
-<counter type="METHOD" missed="7" covered="0"/>
-</class>
-<sourcefile name="ApplicationHubModule.kt">
-<line nr="17" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="18" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="19" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="20" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="23" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="26" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="27" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="28" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="29" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="32" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="35" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="36" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="37" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="38" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="39" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="40" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="44" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="45" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="46" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="49" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="52" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="53" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="54" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="57" mi="9" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="112" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="24" covered="0"/>
-</sourcefile>
-<counter type="INSTRUCTION" missed="112" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="24" covered="0"/>
-<counter type="METHOD" missed="7" covered="0"/>
-<counter type="CLASS" missed="1" covered="0"/>
-</package>
 <package name="network/marsys/smarthome/shared/infrastructure/entity">
 <class name="network/marsys/smarthome/shared/infrastructure/entity/DemoEntityDataSource" sourcefilename="DemoEntityDataSource.kt">
 <method name="replace" desc="(Lkotlinx/coroutines/flow/MutableStateFlow;Lnetwork/marsys/smarthome/domain/entity/Entity;)V">
-<counter type="INSTRUCTION" missed="22" covered="0"/>
-<counter type="BRANCH" missed="2" covered="0"/>
-<counter type="LINE" missed="7" covered="0"/>
+<counter type="INSTRUCTION" missed="1" covered="21"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="1" covered="6"/>
 </method>
 <method name="getEntities" desc="()Lkotlinx/coroutines/flow/StateFlow;">
-<counter type="INSTRUCTION" missed="3" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="3"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="determineUpdatedCapabilitiesWithPosition" desc="(Lnetwork/marsys/smarthome/domain/capability/Movement;Lnetwork/marsys/smarthome/domain/capability/Position;Lnetwork/marsys/smarthome/domain/capability/Movement$Move;)Ljava/util/List;">
-<counter type="INSTRUCTION" missed="99" covered="0"/>
-<counter type="BRANCH" missed="7" covered="0"/>
-<counter type="LINE" missed="13" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
 <method name="applyRecurringSimulations" desc="()V">
-<counter type="INSTRUCTION" missed="14" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="14"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
 <method name="applyCoverSimulation" desc="(Lnetwork/marsys/smarthome/domain/entity/Cover;Lnetwork/marsys/smarthome/domain/capability/Movement$Move;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
-<counter type="INSTRUCTION" missed="120" covered="0"/>
-<counter type="BRANCH" missed="12" covered="0"/>
-<counter type="LINE" missed="16" covered="0"/>
+<counter type="INSTRUCTION" missed="26" covered="169"/>
+<counter type="BRANCH" missed="5" covered="11"/>
+<counter type="LINE" missed="4" covered="24"/>
 </method>
 <method name="entity-f6JjM4U" desc="(Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;">
 <counter type="INSTRUCTION" missed="8" covered="0"/>
@@ -3513,9 +3431,9 @@
 <counter type="LINE" missed="3" covered="0"/>
 </method>
 <method name="executeMovementCapabilityAction" desc="(Lnetwork/marsys/smarthome/domain/capability/Movement$Move;)Lnetwork/marsys/smarthome/domain/capability/Movement;">
-<counter type="INSTRUCTION" missed="50" covered="0"/>
-<counter type="BRANCH" missed="3" covered="0"/>
-<counter type="LINE" missed="7" covered="0"/>
+<counter type="INSTRUCTION" missed="7" covered="33"/>
+<counter type="BRANCH" missed="0" covered="3"/>
+<counter type="LINE" missed="0" covered="4"/>
 </method>
 <method name="executeScheduledModeCapabilityAction" desc="(Lnetwork/marsys/smarthome/domain/capability/ScheduledMode$Toggle;)Lnetwork/marsys/smarthome/domain/capability/ScheduledMode;">
 <counter type="INSTRUCTION" missed="31" covered="0"/>
@@ -3528,87 +3446,107 @@
 <counter type="LINE" missed="3" covered="0"/>
 </method>
 <method name="executeOnOffCapabilityAction" desc="(Lnetwork/marsys/smarthome/domain/capability/OnOff$Toggle;)Lnetwork/marsys/smarthome/domain/capability/OnOff;">
-<counter type="INSTRUCTION" missed="31" covered="0"/>
-<counter type="BRANCH" missed="2" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
+<counter type="INSTRUCTION" missed="16" covered="15"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="1" covered="2"/>
 </method>
 <method name="setupCoverSimulation" desc="(Lnetwork/marsys/smarthome/domain/capability/Movement$Move;)V">
-<counter type="INSTRUCTION" missed="20" covered="0"/>
-<counter type="BRANCH" missed="2" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="20"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="applyThermostatSimulation" desc="(Lnetwork/marsys/smarthome/domain/entity/Thermostat;)V">
+<counter type="INSTRUCTION" missed="2" covered="191"/>
+<counter type="BRANCH" missed="4" covered="18"/>
+<counter type="LINE" missed="0" covered="34"/>
 </method>
 <method name="&lt;clinit&gt;" desc="()V">
-<counter type="INSTRUCTION" missed="11" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="11"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
 </method>
 <method name="initializeObservingSimulations" desc="()V">
-<counter type="INSTRUCTION" missed="4" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="4"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
 </method>
 <method name="determineUpdatedCapabilitiesWithoutPosition" desc="(Lnetwork/marsys/smarthome/domain/capability/Movement;Lnetwork/marsys/smarthome/domain/capability/Opened;Lnetwork/marsys/smarthome/domain/capability/Movement$Move;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
-<counter type="INSTRUCTION" missed="83" covered="0"/>
-<counter type="BRANCH" missed="3" covered="0"/>
-<counter type="LINE" missed="11" covered="0"/>
+<counter type="INSTRUCTION" missed="13" covered="70"/>
+<counter type="BRANCH" missed="2" covered="1"/>
+<counter type="LINE" missed="2" covered="9"/>
 </method>
 <method name="applyThermostatSimulations" desc="()V">
-<counter type="INSTRUCTION" missed="14" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="14"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
 <method name="execute" desc="(Lnetwork/marsys/smarthome/domain/entity/Entity$Action;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
-<counter type="INSTRUCTION" missed="94" covered="0"/>
-<counter type="BRANCH" missed="9" covered="0"/>
-<counter type="LINE" missed="12" covered="0"/>
+<counter type="INSTRUCTION" missed="33" covered="84"/>
+<counter type="BRANCH" missed="5" covered="10"/>
+<counter type="LINE" missed="4" covered="13"/>
+</method>
+<method name="determineUpdatedCapabilitiesWithPosition" desc="(Lnetwork/marsys/smarthome/domain/capability/Movement;Lnetwork/marsys/smarthome/domain/capability/Position;Lnetwork/marsys/smarthome/domain/capability/Opened;Lnetwork/marsys/smarthome/domain/capability/Movement$Move;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="9" covered="110"/>
+<counter type="BRANCH" missed="2" covered="7"/>
+<counter type="LINE" missed="1" covered="18"/>
 </method>
 <method name="&lt;init&gt;" desc="(Ljava/util/List;Lkotlinx/coroutines/CoroutineScope;)V">
-<counter type="INSTRUCTION" missed="31" covered="0"/>
+<counter type="INSTRUCTION" missed="3" covered="28"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="8" covered="0"/>
+<counter type="LINE" missed="1" covered="7"/>
 </method>
 <method name="executeChildLockCapabilityAction" desc="(Lnetwork/marsys/smarthome/domain/capability/ChildLock$Toggle;)Lnetwork/marsys/smarthome/domain/capability/ChildLock;">
 <counter type="INSTRUCTION" missed="31" covered="0"/>
 <counter type="BRANCH" missed="2" covered="0"/>
 <counter type="LINE" missed="3" covered="0"/>
 </method>
-<counter type="INSTRUCTION" missed="697" covered="0"/>
-<counter type="BRANCH" missed="46" covered="0"/>
-<counter type="LINE" missed="99" covered="0"/>
-<counter type="METHOD" missed="18" covered="0"/>
+<counter type="INSTRUCTION" missed="211" covered="787"/>
+<counter type="BRANCH" missed="26" covered="54"/>
+<counter type="LINE" missed="26" covered="127"/>
+<counter type="METHOD" missed="4" covered="15"/>
 </class>
 <class name="network/marsys/smarthome/shared/infrastructure/entity/DemoEntityDataSource$applyRecurringSimulations$1" sourcefilename="DemoEntityDataSource.kt">
 <method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
-<counter type="INSTRUCTION" missed="102" covered="0"/>
-<counter type="BRANCH" missed="6" covered="0"/>
-<counter type="LINE" missed="8" covered="0"/>
+<counter type="INSTRUCTION" missed="1" covered="105"/>
+<counter type="BRANCH" missed="3" covered="3"/>
+<counter type="LINE" missed="0" covered="10"/>
 </method>
-<counter type="INSTRUCTION" missed="102" covered="0"/>
-<counter type="BRANCH" missed="6" covered="0"/>
-<counter type="LINE" missed="8" covered="0"/>
-<counter type="METHOD" missed="1" covered="0"/>
+<counter type="INSTRUCTION" missed="1" covered="105"/>
+<counter type="BRANCH" missed="3" covered="3"/>
+<counter type="LINE" missed="0" covered="10"/>
+<counter type="METHOD" missed="0" covered="1"/>
 </class>
 <class name="network/marsys/smarthome/shared/infrastructure/entity/DemoEntityDataSource$applyThermostatSimulations$1" sourcefilename="DemoEntityDataSource.kt">
 <method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
-<counter type="INSTRUCTION" missed="156" covered="0"/>
-<counter type="BRANCH" missed="16" covered="0"/>
-<counter type="LINE" missed="25" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="29"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="7"/>
 </method>
-<counter type="INSTRUCTION" missed="156" covered="0"/>
-<counter type="BRANCH" missed="16" covered="0"/>
-<counter type="LINE" missed="25" covered="0"/>
-<counter type="METHOD" missed="1" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="29"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="7"/>
+<counter type="METHOD" missed="0" covered="1"/>
 </class>
 <class name="network/marsys/smarthome/shared/infrastructure/entity/SmartHomeEntityDataSource" sourcefilename="SmartHomeEntityDataSource.kt">
 <method name="update-mMMLYKk" desc="(Ljava/lang/String;Lnetwork/marsys/smarthome/domain/capability/Capability;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
-<counter type="INSTRUCTION" missed="108" covered="0"/>
-<counter type="BRANCH" missed="12" covered="0"/>
-<counter type="LINE" missed="22" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="108"/>
+<counter type="BRANCH" missed="0" covered="12"/>
+<counter type="LINE" missed="0" covered="22"/>
 </method>
 <method name="synchronize$lambda$0$0" desc="(Lio/ktor/client/plugins/HttpTimeoutConfig;)Lkotlin/Unit;">
 <counter type="INSTRUCTION" missed="4" covered="0"/>
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="1" covered="0"/>
+</method>
+<method name="update" desc="(Lnetwork/marsys/smarthome/domain/entity/Entity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="emit" desc="(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="1"/>
+<counter type="BRANCH" missed="2" covered="2"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
 <method name="handle" desc="(Ljava/util/Collection;)V">
 <counter type="INSTRUCTION" missed="24" covered="0"/>
@@ -3621,14 +3559,14 @@
 <counter type="LINE" missed="14" covered="0"/>
 </method>
 <method name="getEntities" desc="()Lkotlinx/coroutines/flow/StateFlow;">
-<counter type="INSTRUCTION" missed="3" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="3"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
 <method name="&lt;init&gt;" desc="(Lio/ktor/client/HttpClient;)V">
-<counter type="INSTRUCTION" missed="9" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="9"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
 </method>
 <method name="execute" desc="(Lnetwork/marsys/smarthome/domain/entity/Entity$Action;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
 <counter type="INSTRUCTION" missed="21" covered="0"/>
@@ -3636,213 +3574,255 @@
 <counter type="LINE" missed="4" covered="0"/>
 </method>
 <method name="entity-f6JjM4U" desc="(Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;">
-<counter type="INSTRUCTION" missed="6" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="6"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
-<counter type="INSTRUCTION" missed="244" covered="0"/>
-<counter type="BRANCH" missed="16" covered="0"/>
-<counter type="LINE" missed="51" covered="0"/>
-<counter type="METHOD" missed="8" covered="0"/>
+<counter type="INSTRUCTION" missed="118" covered="148"/>
+<counter type="BRANCH" missed="6" covered="14"/>
+<counter type="LINE" missed="24" covered="31"/>
+<counter type="METHOD" missed="4" covered="6"/>
 </class>
 <sourcefile name="DemoEntityDataSource.kt">
-<line nr="41" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="43" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="44" mi="12" ci="0" mb="0" cb="0"/>
-<line nr="46" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="48" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="49" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="51" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="52" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="53" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="56" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="57" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="61" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="64" mi="19" ci="0" mb="2" cb="0"/>
-<line nr="66" mi="5" ci="0" mb="7" cb="0"/>
-<line nr="67" mi="11" ci="0" mb="0" cb="0"/>
-<line nr="68" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="69" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="44" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="49" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="50" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="54" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="57" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="58" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="62" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="66" mi="2" ci="17" mb="1" cb="1"/>
+<line nr="68" mi="0" ci="5" mb="4" cb="3"/>
+<line nr="69" mi="0" ci="11" mb="0" cb="0"/>
 <line nr="70" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="71" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="72" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="71" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="72" mi="0" ci="6" mb="0" cb="0"/>
 <line nr="73" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="77" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="78" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="79" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="84" mi="13" ci="0" mb="2" cb="0"/>
-<line nr="85" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="86" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="89" mi="14" ci="0" mb="3" cb="0"/>
-<line nr="90" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="91" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="92" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="93" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="94" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="95" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="97" mi="13" ci="0" mb="2" cb="0"/>
+<line nr="74" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="75" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="79" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="80" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="83" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="84" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="85" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="86" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="90" mi="0" ci="3" mb="0" cb="2"/>
+<line nr="91" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="96" mi="13" ci="0" mb="2" cb="0"/>
+<line nr="97" mi="9" ci="0" mb="0" cb="0"/>
 <line nr="98" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="99" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="102" mi="13" ci="0" mb="2" cb="0"/>
-<line nr="103" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="104" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="107" mi="13" ci="0" mb="2" cb="0"/>
+<line nr="101" mi="7" ci="6" mb="0" cb="3"/>
+<line nr="102" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="103" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="104" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="107" mi="7" ci="6" mb="1" cb="1"/>
 <line nr="108" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="109" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="113" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="114" mi="11" ci="0" mb="2" cb="0"/>
-<line nr="115" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="124" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="125" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="129" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="130" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="131" mi="10" ci="0" mb="0" cb="0"/>
-<line nr="133" mi="10" ci="0" mb="0" cb="0"/>
-<line nr="134" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="135" mi="15" ci="0" mb="4" cb="0"/>
-<line nr="137" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="138" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="139" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="140" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="142" mi="10" ci="0" mb="4" cb="0"/>
-<line nr="143" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="145" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="146" mi="10" ci="0" mb="4" cb="0"/>
-<line nr="147" mi="11" ci="0" mb="0" cb="0"/>
-<line nr="149" mi="10" ci="0" mb="4" cb="0"/>
-<line nr="150" mi="11" ci="0" mb="0" cb="0"/>
-<line nr="152" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="155" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="156" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="157" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="158" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="159" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="160" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="162" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="166" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="172" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="173" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="174" mi="28" ci="0" mb="0" cb="0"/>
-<line nr="176" mi="10" ci="0" mb="0" cb="0"/>
-<line nr="177" mi="19" ci="0" mb="2" cb="0"/>
-<line nr="179" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="180" mi="42" ci="0" mb="4" cb="0"/>
-<line nr="181" mi="0" ci="0" mb="0" cb="0"/>
-<line nr="183" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="189" mi="20" ci="0" mb="4" cb="0"/>
-<line nr="190" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="191" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="193" mi="21" ci="0" mb="4" cb="0"/>
-<line nr="194" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="195" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="197" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="212" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="213" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="214" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="215" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="216" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="220" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="221" mi="12" ci="0" mb="2" cb="0"/>
-<line nr="222" mi="7" ci="0" mb="2" cb="0"/>
-<line nr="223" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="232" mi="14" ci="0" mb="3" cb="0"/>
-<line nr="233" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="234" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="235" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="238" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="239" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="240" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="243" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="246" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="247" mi="16" ci="0" mb="4" cb="0"/>
-<line nr="248" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="250" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="253" mi="13" ci="0" mb="0" cb="0"/>
-<line nr="261" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="262" mi="15" ci="0" mb="0" cb="0"/>
-<line nr="263" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="265" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="266" mi="13" ci="0" mb="3" cb="0"/>
-<line nr="267" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="268" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="269" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="272" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="273" mi="32" ci="0" mb="0" cb="0"/>
-<line nr="274" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="280" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="281" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="282" mi="6" ci="0" mb="2" cb="0"/>
-<line nr="283" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="285" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="286" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="287" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="292" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="294" mi="5" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="955" covered="0"/>
-<counter type="BRANCH" missed="68" covered="0"/>
-<counter type="LINE" missed="132" covered="0"/>
+<line nr="109" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="112" mi="13" ci="0" mb="2" cb="0"/>
+<line nr="113" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="114" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="117" mi="13" ci="0" mb="2" cb="0"/>
+<line nr="118" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="119" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="123" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="124" mi="0" ci="11" mb="0" cb="2"/>
+<line nr="125" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="134" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="135" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="139" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="140" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="141" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="143" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="144" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="145" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="146" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="147" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="153" mi="2" ci="12" mb="2" cb="2"/>
+<line nr="155" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="156" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="157" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="158" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="160" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="161" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="162" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="164" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="165" mi="0" ci="17" mb="1" cb="1"/>
+<line nr="166" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="168" mi="0" ci="6" mb="1" cb="1"/>
+<line nr="169" mi="0" ci="17" mb="0" cb="2"/>
+<line nr="170" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="173" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="176" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="178" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="179" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="180" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="182" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="183" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="185" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="188" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="189" mi="0" ci="9" mb="0" cb="4"/>
+<line nr="190" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="192" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="195" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="196" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="197" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="198" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="199" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="200" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="201" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="203" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="209" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="210" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="211" mi="0" ci="28" mb="0" cb="0"/>
+<line nr="213" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="214" mi="1" ci="9" mb="1" cb="1"/>
+<line nr="215" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="218" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="219" mi="0" ci="5" mb="2" cb="2"/>
+<line nr="220" mi="0" ci="37" mb="0" cb="0"/>
+<line nr="222" mi="0" ci="0" mb="0" cb="0"/>
+<line nr="224" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="230" mi="5" ci="15" mb="2" cb="2"/>
+<line nr="231" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="232" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="234" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="235" mi="5" ci="15" mb="2" cb="2"/>
+<line nr="236" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="237" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="239" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="240" mi="0" ci="3" mb="0" cb="2"/>
+<line nr="241" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="242" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="243" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="244" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="245" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="248" mi="0" ci="4" mb="1" cb="1"/>
+<line nr="249" mi="0" ci="33" mb="0" cb="0"/>
+<line nr="250" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="251" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="252" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="256" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="257" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="258" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="259" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="260" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="264" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="265" mi="0" ci="12" mb="0" cb="2"/>
+<line nr="266" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="267" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="277" mi="7" ci="7" mb="1" cb="2"/>
+<line nr="278" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="279" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="280" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="283" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="284" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="285" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="288" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="291" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="292" mi="0" ci="8" mb="0" cb="2"/>
+<line nr="293" mi="0" ci="8" mb="1" cb="1"/>
+<line nr="294" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="296" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="299" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="300" mi="0" ci="11" mb="0" cb="2"/>
+<line nr="303" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="304" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="305" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="306" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="315" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="316" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="317" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="319" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="320" mi="7" ci="6" mb="2" cb="1"/>
+<line nr="321" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="322" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="323" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="326" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="327" mi="0" ci="32" mb="0" cb="0"/>
+<line nr="328" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="334" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="335" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="336" mi="0" ci="6" mb="1" cb="1"/>
+<line nr="337" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="339" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="340" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="341" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="345" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="347" mi="0" ci="5" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="212" covered="921"/>
+<counter type="BRANCH" missed="29" covered="57"/>
+<counter type="LINE" missed="26" covered="144"/>
 </sourcefile>
 <sourcefile name="SmartHomeEntityDataSource.kt">
-<line nr="35" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="36" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="38" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="39" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="42" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="48" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="49" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="50" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="51" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="59" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="60" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="61" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="63" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="65" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="66" mi="13" ci="0" mb="2" cb="0"/>
-<line nr="67" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="68" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="71" mi="5" ci="0" mb="2" cb="0"/>
-<line nr="72" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="75" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="78" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="80" mi="5" ci="0" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="43" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="46" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="1" mb="2" cb="2"/>
+<line nr="52" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="53" mi="5" ci="0" mb="0" cb="0"/>
+<line nr="54" mi="8" ci="0" mb="0" cb="0"/>
+<line nr="55" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="63" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="64" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="65" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="67" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="69" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="70" mi="13" ci="0" mb="2" cb="0"/>
+<line nr="71" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="72" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="75" mi="5" ci="0" mb="2" cb="0"/>
+<line nr="76" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="79" mi="5" ci="0" mb="0" cb="0"/>
 <line nr="82" mi="5" ci="0" mb="0" cb="0"/>
 <line nr="84" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="91" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="92" mi="22" ci="0" mb="4" cb="0"/>
-<line nr="94" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="95" mi="2" ci="0" mb="2" cb="0"/>
-<line nr="96" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="98" mi="4" ci="0" mb="2" cb="0"/>
-<line nr="99" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="101" mi="9" ci="0" mb="2" cb="0"/>
-<line nr="102" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="103" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="104" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="105" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="109" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="110" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="111" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="112" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="113" mi="9" ci="0" mb="2" cb="0"/>
-<line nr="114" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="117" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="118" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="119" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="121" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="126" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="127" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="129" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="130" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="131" mi="7" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="244" covered="0"/>
-<counter type="BRANCH" missed="16" covered="0"/>
-<counter type="LINE" missed="51" covered="0"/>
+<line nr="86" mi="5" ci="0" mb="0" cb="0"/>
+<line nr="88" mi="5" ci="0" mb="0" cb="0"/>
+<line nr="95" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="96" mi="0" ci="22" mb="0" cb="4"/>
+<line nr="98" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="99" mi="0" ci="2" mb="0" cb="2"/>
+<line nr="100" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="102" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="103" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="105" mi="0" ci="9" mb="0" cb="2"/>
+<line nr="106" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="107" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="108" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="109" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="113" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="114" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="115" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="116" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="117" mi="0" ci="9" mb="0" cb="2"/>
+<line nr="118" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="121" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="122" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="123" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="125" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="130" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="131" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="132" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="137" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="138" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="140" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="141" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="142" mi="7" ci="0" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="118" covered="148"/>
+<counter type="BRANCH" missed="6" covered="14"/>
+<counter type="LINE" missed="24" covered="31"/>
 </sourcefile>
-<counter type="INSTRUCTION" missed="1199" covered="0"/>
-<counter type="BRANCH" missed="84" covered="0"/>
-<counter type="LINE" missed="183" covered="0"/>
-<counter type="METHOD" missed="28" covered="0"/>
-<counter type="CLASS" missed="4" covered="0"/>
+<counter type="INSTRUCTION" missed="330" covered="1069"/>
+<counter type="BRANCH" missed="35" covered="71"/>
+<counter type="LINE" missed="50" covered="175"/>
+<counter type="METHOD" missed="8" covered="23"/>
+<counter type="CLASS" missed="0" covered="4"/>
 </package>
 <package name="network/marsys/smarthome/shared/feature/onboarding/screens">
 <class name="network/marsys/smarthome/shared/feature/onboarding/screens/ComposableSingletons$EntitiesOnboardingScreenViewKt$lambda$1544977258$1$2$1" sourcefilename="EntitiesOnboardingScreenView.kt">
@@ -3894,139 +3874,6 @@
 <counter type="LINE" missed="12" covered="0"/>
 <counter type="METHOD" missed="2" covered="0"/>
 <counter type="CLASS" missed="2" covered="0"/>
-</package>
-<package name="network/marsys/smarthome/shared/infrastructure/authentication/di">
-<class name="network/marsys/smarthome/shared/infrastructure/authentication/di/InfrastructureAuthenticationModuleKt" sourcefilename="InfrastructureAuthenticationModule.kt">
-<method name="infrastructureAuthenticationModule$lambda$0" desc="(Lorg/koin/core/module/Module;)Lkotlin/Unit;">
-<counter type="INSTRUCTION" missed="34" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="4" covered="0"/>
-</method>
-<method name="infrastructureAuthenticationModule$lambda$0$0" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lorg/publicvalue/multiplatform/oidc/tokenstore/TokenRefreshHandler;">
-<counter type="INSTRUCTION" missed="8" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<method name="getInfrastructureAuthenticationModule" desc="()Lorg/koin/core/module/Module;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="infrastructureAuthenticationModule$lambda$0$1" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/infrastructure/authentication/OidcAuthenticator;">
-<counter type="INSTRUCTION" missed="9" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="4" covered="0"/>
-</method>
-<counter type="INSTRUCTION" missed="58" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="11" covered="0"/>
-<counter type="METHOD" missed="4" covered="0"/>
-</class>
-<class name="network/marsys/smarthome/shared/infrastructure/authentication/di/InfrastructureAuthenticationModule_androidKt" sourcefilename="InfrastructureAuthenticationModule.android.kt">
-<method name="getInfrastructureAuthenticationModulePlatformModule" desc="()Lorg/koin/core/module/Module;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="infrastructureAuthenticationModulePlatformModule$lambda$0" desc="(Lorg/koin/core/module/Module;)Lkotlin/Unit;">
-<counter type="INSTRUCTION" missed="4" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="infrastructureAuthenticationModulePlatformModule$lambda$0$0" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lorg/publicvalue/multiplatform/oidc/tokenstore/TokenStore;">
-<counter type="INSTRUCTION" missed="6" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<counter type="INSTRUCTION" missed="17" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="4" covered="0"/>
-<counter type="METHOD" missed="3" covered="0"/>
-</class>
-<sourcefile name="InfrastructureAuthenticationModule.kt">
-<line nr="12" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="13" mi="10" ci="0" mb="0" cb="0"/>
-<line nr="16" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="17" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="18" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="23" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="24" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="25" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="26" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="27" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="30" mi="14" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="58" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="11" covered="0"/>
-</sourcefile>
-<sourcefile name="InfrastructureAuthenticationModule.android.kt">
-<line nr="10" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="11" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="12" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="13" mi="2" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="17" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="4" covered="0"/>
-</sourcefile>
-<counter type="INSTRUCTION" missed="75" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="15" covered="0"/>
-<counter type="METHOD" missed="7" covered="0"/>
-<counter type="CLASS" missed="2" covered="0"/>
-</package>
-<package name="network/marsys/smarthome/shared/infrastructure/entity/di">
-<class name="network/marsys/smarthome/shared/infrastructure/entity/di/InfrastructureEntityModuleKt" sourcefilename="InfrastructureEntityModule.kt">
-<method name="infrastructureEntityModule$lambda$0$0" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/infrastructure/entity/DemoEntityDataSource;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="infrastructureEntityModule$lambda$0$1" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/infrastructure/entity/SmartHomeEntityDataSource;">
-<counter type="INSTRUCTION" missed="9" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<method name="infrastructureEntityModule$lambda$0$2" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/infrastructure/entity/SmartHomeEntityDataSource;">
-<counter type="INSTRUCTION" missed="6" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="getInfrastructureEntityModule" desc="()Lorg/koin/core/module/Module;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="infrastructureEntityModule$lambda$0" desc="(Lorg/koin/core/module/Module;)Lkotlin/Unit;">
-<counter type="INSTRUCTION" missed="64" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="6" covered="0"/>
-</method>
-<counter type="INSTRUCTION" missed="93" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="11" covered="0"/>
-<counter type="METHOD" missed="5" covered="0"/>
-</class>
-<sourcefile name="InfrastructureEntityModule.kt">
-<line nr="14" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="15" mi="10" ci="0" mb="0" cb="0"/>
-<line nr="16" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="19" mi="10" ci="0" mb="0" cb="0"/>
-<line nr="20" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="21" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="24" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="28" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="29" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="31" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="35" mi="10" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="93" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="11" covered="0"/>
-</sourcefile>
-<counter type="INSTRUCTION" missed="93" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="11" covered="0"/>
-<counter type="METHOD" missed="5" covered="0"/>
-<counter type="CLASS" missed="1" covered="0"/>
 </package>
 <package name="network/marsys/smarthome/shared/library/navigation">
 <class name="network/marsys/smarthome/shared/library/navigation/NavigationDestination$ChangeAppAppearanceModal" sourcefilename="NavigationDestination.kt">
@@ -4595,36 +4442,6 @@
 <counter type="METHOD" missed="0" covered="3"/>
 <counter type="CLASS" missed="0" covered="3"/>
 </package>
-<package name="network/marsys/smarthome/shared/data/authentication/di">
-<class name="network/marsys/smarthome/shared/data/authentication/di/ApplicationAuthenticationModuleKt" sourcefilename="ApplicationAuthenticationModule.kt">
-<method name="applicationAuthenticationModule$lambda$0" desc="(Lorg/koin/core/module/Module;)Lkotlin/Unit;">
-<counter type="INSTRUCTION" missed="4" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="getApplicationAuthenticationModule" desc="()Lorg/koin/core/module/Module;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<counter type="INSTRUCTION" missed="11" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-<counter type="METHOD" missed="2" covered="0"/>
-</class>
-<sourcefile name="ApplicationAuthenticationModule.kt">
-<line nr="9" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="10" mi="4" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="11" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</sourcefile>
-<counter type="INSTRUCTION" missed="11" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-<counter type="METHOD" missed="2" covered="0"/>
-<counter type="CLASS" missed="1" covered="0"/>
-</package>
 <package name="network/marsys/smarthome/shared/application/hub">
 <class name="network/marsys/smarthome/shared/application/hub/CapabilityUpdatedHandler" sourcefilename="CapabilityUpdatedHandler.kt">
 <method name="recover" desc="(Lnetwork/marsys/smarthome/shared/application/hub/ports/outbound/EntityCapabilityUpdater$Reason;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
@@ -4646,6 +4463,22 @@
 <counter type="BRANCH" missed="10" covered="0"/>
 <counter type="LINE" missed="16" covered="0"/>
 <counter type="METHOD" missed="3" covered="0"/>
+</class>
+<class name="network/marsys/smarthome/shared/application/hub/EntityUpdatedHandler" sourcefilename="EntityUpdatedHandler.kt">
+<method name="&lt;init&gt;" desc="(Lnetwork/marsys/smarthome/shared/application/hub/ports/outbound/EntityUpdater;)V">
+<counter type="INSTRUCTION" missed="0" covered="7"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="on" desc="(Lnetwork/marsys/smarthome/domain/platform/PlatformEvent$EntityUpdated;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="34"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="41"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="2"/>
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/EstablishConnectionUseCaseImpl" sourcefilename="EstablishConnectionUseCaseImpl.kt">
 <method name="&lt;init&gt;" desc="(Lnetwork/marsys/smarthome/shared/application/hub/SmartHomeSession;)V">
@@ -4692,14 +4525,14 @@
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/SmartHomeEvent$Platform" sourcefilename="SmartHomeEvent.kt">
 <method name="&lt;init&gt;" desc="(Lnetwork/marsys/smarthome/domain/platform/PlatformEvent;)V">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="7"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
 </method>
-<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="7"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-<counter type="METHOD" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/SmartHomeEvent$SyncRequired" sourcefilename="SmartHomeEvent.kt">
 <method name="&lt;init&gt;" desc="(Lnetwork/marsys/smarthome/shared/application/hub/Scope;)V">
@@ -4714,35 +4547,35 @@
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/SmartHomeEventHandler$For" sourcefilename="SmartHomeEventHandler.kt">
 <method name="&lt;init&gt;" desc="(Lkotlin/jvm/functions/Function1;)V">
-<counter type="INSTRUCTION" missed="5" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="5"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
 </method>
 <method name="handle" desc="(Lnetwork/marsys/smarthome/shared/application/hub/SmartHomeEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
-<counter type="INSTRUCTION" missed="61" covered="0"/>
-<counter type="BRANCH" missed="2" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="61"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="3"/>
 </method>
-<counter type="INSTRUCTION" missed="66" covered="0"/>
-<counter type="BRANCH" missed="2" covered="0"/>
-<counter type="LINE" missed="5" covered="0"/>
-<counter type="METHOD" missed="2" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="66"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="5"/>
+<counter type="METHOD" missed="0" covered="2"/>
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/SmartHomeEventHandlerKt" sourcefilename="SmartHomeEventHandler.kt">
 <method name="platform" desc="()Lkotlin/jvm/functions/Function1;">
-<counter type="INSTRUCTION" missed="3" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="3"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
 <method name="event" desc="()Lkotlin/jvm/functions/Function1;">
 <counter type="INSTRUCTION" missed="3" covered="0"/>
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="1" covered="0"/>
 </method>
-<counter type="INSTRUCTION" missed="6" covered="0"/>
+<counter type="INSTRUCTION" missed="3" covered="3"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-<counter type="METHOD" missed="2" covered="0"/>
+<counter type="LINE" missed="1" covered="1"/>
+<counter type="METHOD" missed="1" covered="1"/>
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/SmartHomeEventHandlerKt$event$1" sourcefilename="SmartHomeEventHandler.kt">
 <method name="invoke" desc="(Lnetwork/marsys/smarthome/shared/application/hub/SmartHomeEvent;)Lnetwork/marsys/smarthome/shared/application/hub/SmartHomeEvent;">
@@ -4757,14 +4590,14 @@
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/SmartHomeEventHandlerKt$platform$1" sourcefilename="SmartHomeEventHandler.kt">
 <method name="invoke" desc="(Lnetwork/marsys/smarthome/shared/application/hub/SmartHomeEvent;)Lnetwork/marsys/smarthome/domain/platform/PlatformEvent;">
-<counter type="INSTRUCTION" missed="17" covered="0"/>
-<counter type="BRANCH" missed="4" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
+<counter type="INSTRUCTION" missed="3" covered="14"/>
+<counter type="BRANCH" missed="2" covered="4"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
-<counter type="INSTRUCTION" missed="17" covered="0"/>
-<counter type="BRANCH" missed="4" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-<counter type="METHOD" missed="1" covered="0"/>
+<counter type="INSTRUCTION" missed="3" covered="14"/>
+<counter type="BRANCH" missed="2" covered="4"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/SmartHomeSession" sourcefilename="SmartHomeSession.kt">
 <method name="&lt;init&gt;" desc="(Lnetwork/marsys/smarthome/shared/application/hub/ports/outbound/SmartHomeEventSource;Ljava/util/Collection;Lnetwork/marsys/smarthome/shared/library/store/ApplicationConfigurationRepository;Lkotlinx/coroutines/CoroutineScope;)V">
@@ -4938,15 +4771,24 @@
 <counter type="LINE" missed="4" covered="0"/>
 <counter type="METHOD" missed="2" covered="0"/>
 </class>
+<sourcefile name="EntityUpdatedHandler.kt">
+<line nr="6" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="7" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="9" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="12" mi="0" ci="34" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="0" covered="41"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+</sourcefile>
 <sourcefile name="SmartHomeEvent.kt">
 <line nr="6" mi="2" ci="0" mb="0" cb="0"/>
 <line nr="7" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="10" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="11" mi="5" ci="0" mb="0" cb="0"/>
+<line nr="10" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="11" mi="0" ci="5" mb="0" cb="0"/>
 <line nr="16" mi="2" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="16" covered="0"/>
+<counter type="INSTRUCTION" missed="9" covered="7"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="5" covered="0"/>
+<counter type="LINE" missed="3" covered="2"/>
 </sourcefile>
 <sourcefile name="CapabilityUpdatedHandler.kt">
 <line nr="8" mi="2" ci="0" mb="0" cb="0"/>
@@ -4993,16 +4835,16 @@
 <counter type="LINE" missed="9" covered="0"/>
 </sourcefile>
 <sourcefile name="SmartHomeEventHandler.kt">
-<line nr="8" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="9" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="12" mi="12" ci="0" mb="2" cb="0"/>
-<line nr="13" mi="48" ci="0" mb="0" cb="0"/>
-<line nr="14" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="8" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="9" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="12" mi="0" ci="12" mb="0" cb="2"/>
+<line nr="13" mi="0" ci="48" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="1" mb="0" cb="0"/>
 <line nr="23" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="26" mi="20" ci="0" mb="4" cb="0"/>
-<counter type="INSTRUCTION" missed="94" covered="0"/>
-<counter type="BRANCH" missed="6" covered="0"/>
-<counter type="LINE" missed="9" covered="0"/>
+<line nr="26" mi="3" ci="17" mb="2" cb="4"/>
+<counter type="INSTRUCTION" missed="11" covered="83"/>
+<counter type="BRANCH" missed="2" covered="6"/>
+<counter type="LINE" missed="2" covered="7"/>
 </sourcefile>
 <sourcefile name="ObserveConnectionUseCaseImpl.kt">
 <line nr="6" mi="2" ci="0" mb="0" cb="0"/>
@@ -5093,11 +4935,11 @@
 <counter type="BRANCH" missed="15" covered="0"/>
 <counter type="LINE" missed="77" covered="0"/>
 </sourcefile>
-<counter type="INSTRUCTION" missed="867" covered="0"/>
-<counter type="BRANCH" missed="39" covered="0"/>
-<counter type="LINE" missed="123" covered="0"/>
-<counter type="METHOD" missed="36" covered="0"/>
-<counter type="CLASS" missed="22" covered="0"/>
+<counter type="INSTRUCTION" missed="777" covered="131"/>
+<counter type="BRANCH" missed="35" covered="6"/>
+<counter type="LINE" missed="114" covered="13"/>
+<counter type="METHOD" missed="31" covered="7"/>
+<counter type="CLASS" missed="18" covered="5"/>
 </package>
 <package name="network/smarthome/shared/library/screens">
 <class name="network/smarthome/shared/library/screens/SmartHomeScreen$AppAppearance" sourcefilename="SmartHomeScreen.kt">
@@ -6051,7 +5893,7 @@
 <counter type="LINE" missed="2" covered="0"/>
 </method>
 <method name="&lt;clinit&gt;" desc="()V">
-<counter type="INSTRUCTION" missed="1179" covered="0"/>
+<counter type="INSTRUCTION" missed="1169" covered="0"/>
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="189" covered="0"/>
 </method>
@@ -6065,7 +5907,7 @@
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="1" covered="0"/>
 </method>
-<counter type="INSTRUCTION" missed="1217" covered="0"/>
+<counter type="INSTRUCTION" missed="1207" covered="0"/>
 <counter type="BRANCH" missed="2" covered="0"/>
 <counter type="LINE" missed="195" covered="0"/>
 <counter type="METHOD" missed="6" covered="0"/>
@@ -6082,279 +5924,279 @@
 <counter type="METHOD" missed="1" covered="0"/>
 </class>
 <sourcefile name="DemoData.kt">
-<line nr="44" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="45" mi="24" ci="0" mb="0" cb="0"/>
-<line nr="46" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="47" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="46" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="47" mi="24" ci="0" mb="0" cb="0"/>
 <line nr="48" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="51" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="52" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="53" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="49" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="50" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="53" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="54" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="57" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="58" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="59" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="55" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="56" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="59" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="60" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="63" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="64" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="65" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="61" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="62" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="65" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="66" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="69" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="70" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="71" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="67" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="68" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="71" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="72" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="75" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="76" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="77" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="73" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="74" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="77" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="78" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="81" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="82" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="83" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="79" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="80" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="83" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="84" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="87" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="88" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="89" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="85" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="86" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="89" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="90" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="95" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="97" mi="42" ci="0" mb="0" cb="0"/>
-<line nr="98" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="99" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="91" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="92" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="97" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="99" mi="42" ci="0" mb="0" cb="0"/>
 <line nr="100" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="102" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="103" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="104" mi="16" ci="0" mb="0" cb="0"/>
-<line nr="106" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="101" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="102" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="104" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="105" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="106" mi="16" ci="0" mb="0" cb="0"/>
 <line nr="108" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="109" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="110" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="110" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="111" mi="2" ci="0" mb="0" cb="0"/>
 <line nr="112" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="114" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="115" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="116" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="118" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="113" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="114" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="116" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="117" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="118" mi="6" ci="0" mb="0" cb="0"/>
 <line nr="120" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="121" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="122" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="122" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="123" mi="2" ci="0" mb="0" cb="0"/>
 <line nr="124" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="126" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="127" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="128" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="130" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="125" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="126" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="128" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="129" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="130" mi="6" ci="0" mb="0" cb="0"/>
 <line nr="132" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="133" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="134" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="134" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="135" mi="2" ci="0" mb="0" cb="0"/>
 <line nr="136" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="138" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="139" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="140" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="142" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="145" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="146" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="147" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="137" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="138" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="140" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="141" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="142" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="144" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="147" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="148" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="150" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="151" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="152" mi="15" ci="0" mb="0" cb="0"/>
-<line nr="153" mi="15" ci="0" mb="0" cb="0"/>
-<line nr="154" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="155" mi="20" ci="0" mb="0" cb="0"/>
-<line nr="156" mi="20" ci="0" mb="0" cb="0"/>
-<line nr="159" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="149" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="150" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="152" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="153" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="154" mi="15" ci="0" mb="0" cb="0"/>
+<line nr="155" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="156" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="157" mi="20" ci="0" mb="0" cb="0"/>
+<line nr="158" mi="20" ci="0" mb="0" cb="0"/>
 <line nr="161" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="162" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="163" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="163" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="164" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="166" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="167" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="168" mi="15" ci="0" mb="0" cb="0"/>
-<line nr="169" mi="15" ci="0" mb="0" cb="0"/>
-<line nr="170" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="171" mi="20" ci="0" mb="0" cb="0"/>
-<line nr="172" mi="20" ci="0" mb="0" cb="0"/>
-<line nr="175" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="165" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="166" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="168" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="169" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="170" mi="15" ci="0" mb="0" cb="0"/>
+<line nr="171" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="172" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="173" mi="20" ci="0" mb="0" cb="0"/>
+<line nr="174" mi="20" ci="0" mb="0" cb="0"/>
 <line nr="177" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="178" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="179" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="179" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="180" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="182" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="183" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="184" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="185" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="186" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="187" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="181" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="182" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="184" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="185" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="186" mi="5" ci="0" mb="0" cb="0"/>
+<line nr="187" mi="8" ci="0" mb="0" cb="0"/>
 <line nr="188" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="189" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="194" mi="15" ci="0" mb="0" cb="0"/>
-<line nr="195" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="196" mi="20" ci="0" mb="0" cb="0"/>
-<line nr="197" mi="20" ci="0" mb="0" cb="0"/>
-<line nr="199" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="200" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="189" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="190" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="191" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="196" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="197" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="198" mi="20" ci="0" mb="0" cb="0"/>
+<line nr="199" mi="20" ci="0" mb="0" cb="0"/>
 <line nr="201" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="203" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="206" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="207" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="208" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="202" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="203" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="205" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="208" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="209" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="211" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="212" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="214" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="210" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="211" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="213" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="214" mi="14" ci="0" mb="0" cb="0"/>
 <line nr="216" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="217" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="218" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="218" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="219" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="221" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="222" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="224" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="227" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="228" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="229" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="220" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="221" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="223" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="224" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="226" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="229" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="230" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="232" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="233" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="234" mi="15" ci="0" mb="0" cb="0"/>
-<line nr="235" mi="18" ci="0" mb="0" cb="0"/>
-<line nr="236" mi="16" ci="0" mb="0" cb="0"/>
-<line nr="239" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="231" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="232" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="234" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="235" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="236" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="237" mi="18" ci="0" mb="0" cb="0"/>
+<line nr="238" mi="16" ci="0" mb="0" cb="0"/>
 <line nr="241" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="242" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="243" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="243" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="244" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="246" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="247" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="248" mi="13" ci="0" mb="0" cb="0"/>
-<line nr="251" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="245" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="246" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="248" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="249" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="250" mi="13" ci="0" mb="0" cb="0"/>
 <line nr="253" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="254" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="255" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="255" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="256" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="258" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="259" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="260" mi="13" ci="0" mb="0" cb="0"/>
-<line nr="261" mi="16" ci="0" mb="0" cb="0"/>
-<line nr="264" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="257" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="258" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="260" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="261" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="262" mi="11" ci="0" mb="0" cb="0"/>
+<line nr="263" mi="16" ci="0" mb="0" cb="0"/>
 <line nr="266" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="267" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="268" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="268" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="269" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="271" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="272" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="273" mi="13" ci="0" mb="0" cb="0"/>
-<line nr="274" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="277" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="280" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="281" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="282" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="270" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="271" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="273" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="274" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="275" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="276" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="279" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="282" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="283" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="285" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="286" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="288" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="291" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="292" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="293" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="284" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="285" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="287" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="288" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="290" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="293" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="294" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="295" mi="6" ci="0" mb="0" cb="0"/>
 <line nr="296" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="297" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="300" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="301" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="302" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="298" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="299" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="302" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="303" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="305" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="306" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="308" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="311" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="312" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="313" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="304" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="305" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="307" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="308" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="310" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="313" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="314" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="316" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="317" mi="14" ci="0" mb="0" cb="0"/>
-<line nr="319" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="323" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="324" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="328" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="331" mi="12" ci="0" mb="0" cb="0"/>
-<line nr="332" mi="5" ci="0" mb="2" cb="0"/>
-<line nr="335" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="336" mi="24" ci="0" mb="0" cb="0"/>
-<line nr="337" mi="12" ci="0" mb="0" cb="0"/>
-<line nr="338" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="315" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="316" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="318" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="319" mi="14" ci="0" mb="0" cb="0"/>
+<line nr="321" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="325" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="326" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="330" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="333" mi="12" ci="0" mb="0" cb="0"/>
+<line nr="334" mi="5" ci="0" mb="2" cb="0"/>
+<line nr="337" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="338" mi="24" ci="0" mb="0" cb="0"/>
+<line nr="339" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="340" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="341" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="342" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="343" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="344" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="345" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="346" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="347" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="348" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="349" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="350" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="351" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="352" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="353" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="354" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="355" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="356" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="357" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="358" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="359" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="360" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="361" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="362" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="363" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="364" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="365" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="366" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="370" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="371" mi="40" ci="0" mb="0" cb="0"/>
-<line nr="372" mi="12" ci="0" mb="0" cb="0"/>
-<line nr="373" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="367" mi="12" ci="0" mb="0" cb="0"/>
+<line nr="368" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="372" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="373" mi="40" ci="0" mb="0" cb="0"/>
+<line nr="374" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="375" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="376" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="377" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="378" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="379" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="380" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="381" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="382" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="383" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="384" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="385" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="386" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="387" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="388" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="389" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="390" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="391" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="392" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="393" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="394" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="395" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="396" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="397" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="398" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="399" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="400" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="402" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="403" mi="12" ci="0" mb="0" cb="0"/>
+<line nr="401" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="402" mi="3" ci="0" mb="0" cb="0"/>
 <line nr="404" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="405" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="406" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="407" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="408" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="409" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="410" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="411" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="412" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="413" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="414" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="415" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="416" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="417" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="418" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="419" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="420" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="421" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="422" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="423" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="424" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="425" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="426" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="427" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="428" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="429" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="430" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="431" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="432" mi="4" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="1744" covered="0"/>
+<line nr="433" mi="12" ci="0" mb="0" cb="0"/>
+<line nr="434" mi="4" ci="0" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="1734" covered="0"/>
 <counter type="BRANCH" missed="2" covered="0"/>
 <counter type="LINE" missed="268" covered="0"/>
 </sourcefile>
-<counter type="INSTRUCTION" missed="1744" covered="0"/>
+<counter type="INSTRUCTION" missed="1734" covered="0"/>
 <counter type="BRANCH" missed="2" covered="0"/>
 <counter type="LINE" missed="268" covered="0"/>
 <counter type="METHOD" missed="7" covered="0"/>
@@ -8269,44 +8111,6 @@
 <counter type="LINE" missed="2" covered="0"/>
 <counter type="METHOD" missed="2" covered="0"/>
 <counter type="CLASS" missed="2" covered="0"/>
-</package>
-<package name="network/smarthome/shared/library/di">
-<class name="network/smarthome/shared/library/di/SmartHomeApplicationModuleKt" sourcefilename="SmartHomeApplicationModule.kt">
-<method name="smartHomeApplicationModule$lambda$0$0" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/library/store/datastore/SmartHomeStoreRepository;">
-<counter type="INSTRUCTION" missed="5" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<method name="getSmartHomeApplicationModule" desc="()Lorg/koin/core/module/Module;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="smartHomeApplicationModule$lambda$0" desc="(Lorg/koin/core/module/Module;)Lkotlin/Unit;">
-<counter type="INSTRUCTION" missed="20" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<counter type="INSTRUCTION" missed="32" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="5" covered="0"/>
-<counter type="METHOD" missed="3" covered="0"/>
-</class>
-<sourcefile name="SmartHomeApplicationModule.kt">
-<line nr="9" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="10" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="11" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="12" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="15" mi="14" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="32" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="5" covered="0"/>
-</sourcefile>
-<counter type="INSTRUCTION" missed="32" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="5" covered="0"/>
-<counter type="METHOD" missed="3" covered="0"/>
-<counter type="CLASS" missed="1" covered="0"/>
 </package>
 <package name="network/marsys/smarthome/shared/feature/dashboard/sections">
 <class name="network/marsys/smarthome/shared/feature/dashboard/sections/QuickControlSectionPreviewData" sourcefilename="QuickControlSection.kt">
@@ -16461,47 +16265,6 @@
 <counter type="METHOD" missed="31" covered="0"/>
 <counter type="CLASS" missed="12" covered="0"/>
 </package>
-<package name="network/marsys/smarthome/shared/infrastructure/hub/di">
-<class name="network/marsys/smarthome/shared/infrastructure/hub/di/InfrastructureHubModuleKt" sourcefilename="InfrastructureHubModule.kt">
-<method name="infrastructureHubModule$lambda$0" desc="(Lorg/koin/core/module/Module;)Lkotlin/Unit;">
-<counter type="INSTRUCTION" missed="25" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="4" covered="0"/>
-</method>
-<method name="getInfrastructureHubModule" desc="()Lorg/koin/core/module/Module;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="infrastructureHubModule$lambda$0$0" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/infrastructure/hub/ServerSentEventSmartHomeEventSource;">
-<counter type="INSTRUCTION" missed="11" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
-</method>
-<counter type="INSTRUCTION" missed="43" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="8" covered="0"/>
-<counter type="METHOD" missed="3" covered="0"/>
-</class>
-<sourcefile name="InfrastructureHubModule.kt">
-<line nr="11" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="12" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="13" mi="8" ci="0" mb="0" cb="0"/>
-<line nr="16" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="17" mi="3" ci="0" mb="0" cb="0"/>
-<line nr="18" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="19" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="22" mi="9" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="43" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="8" covered="0"/>
-</sourcefile>
-<counter type="INSTRUCTION" missed="43" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="8" covered="0"/>
-<counter type="METHOD" missed="3" covered="0"/>
-<counter type="CLASS" missed="1" covered="0"/>
-</package>
 <package name="network/marsys/smarthome/shared/library/design/domain">
 <class name="network/marsys/smarthome/shared/library/design/domain/EntityKt" sourcefilename="Entity.kt">
 <method name="icon" desc="(Lnetwork/marsys/smarthome/domain/entity/Entity$Type;)Landroidx/compose/ui/graphics/vector/ImageVector;">
@@ -16536,25 +16299,25 @@
 <package name="network/marsys/smarthome/shared/application/hub/ports/outbound">
 <class name="network/marsys/smarthome/shared/application/hub/ports/outbound/EntityCapabilityUpdater$Reason$EntityNotFound" sourcefilename="EntityCapabilityUpdater.kt">
 <method name="&lt;init&gt;" desc="(Ljava/lang/String;)V">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="7"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
-<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="7"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-<counter type="METHOD" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/ports/outbound/EntityCapabilityUpdater$Reason$EntityStateUnknown" sourcefilename="EntityCapabilityUpdater.kt">
 <method name="&lt;init&gt;" desc="(Ljava/lang/String;)V">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="7"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
 </method>
-<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="7"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-<counter type="METHOD" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/ports/outbound/EntityCapabilityUpdater$Reason$NotSynchronized" sourcefilename="EntityCapabilityUpdater.kt">
 <method name="&lt;init&gt;" desc="()V">
@@ -16569,14 +16332,14 @@
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/ports/outbound/EntityCapabilityUpdater$Reason$UnsupportedCapability" sourcefilename="EntityCapabilityUpdater.kt">
 <method name="&lt;init&gt;" desc="(Ljava/lang/String;Lnetwork/marsys/smarthome/domain/capability/Capability;)V">
-<counter type="INSTRUCTION" missed="12" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
 </method>
-<counter type="INSTRUCTION" missed="12" covered="0"/>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
-<counter type="METHOD" missed="1" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+<counter type="METHOD" missed="0" covered="1"/>
 </class>
 <class name="network/marsys/smarthome/shared/application/hub/ports/outbound/SmartHomeEventSourceException" sourcefilename="SmartHomeEventSource.kt">
 <method name="&lt;init&gt;" desc="(Ljava/lang/Throwable;)V">
@@ -16624,14 +16387,14 @@
 </class>
 <sourcefile name="EntityCapabilityUpdater.kt">
 <line nr="11" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="12" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="13" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="14" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="15" mi="5" ci="0" mb="0" cb="0"/>
-<line nr="16" mi="5" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="28" covered="0"/>
+<line nr="12" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="13" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="5" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="2" covered="26"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="6" covered="0"/>
+<counter type="LINE" missed="1" covered="5"/>
 </sourcefile>
 <sourcefile name="SmartHomeEventSource.kt">
 <line nr="10" mi="2" ci="0" mb="0" cb="0"/>
@@ -16643,11 +16406,11 @@
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="5" covered="0"/>
 </sourcefile>
-<counter type="INSTRUCTION" missed="43" covered="0"/>
+<counter type="INSTRUCTION" missed="17" covered="26"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="11" covered="0"/>
-<counter type="METHOD" missed="8" covered="0"/>
-<counter type="CLASS" missed="8" covered="0"/>
+<counter type="LINE" missed="6" covered="5"/>
+<counter type="METHOD" missed="5" covered="3"/>
+<counter type="CLASS" missed="5" covered="3"/>
 </package>
 <package name="network/marsys/smarthome/shared/library/design">
 <class name="network/marsys/smarthome/shared/library/design/ActiveEntityCardColors" sourcefilename="EntityCard.kt">
@@ -19349,36 +19112,6 @@
 <counter type="METHOD" missed="40" covered="0"/>
 <counter type="CLASS" missed="33" covered="0"/>
 </package>
-<package name="network/marsys/smarthome/shared/library/i18n/memory/di">
-<class name="network/marsys/smarthome/shared/library/i18n/memory/di/InternationalizationModuleKt" sourcefilename="InternationalizationModule.kt">
-<method name="internationalizationModule$lambda$0$0" desc="(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lnetwork/marsys/smarthome/shared/library/i18n/memory/EmptyTranslationRepository;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="getInternationalizationModule" desc="()Lorg/koin/core/module/Module;">
-<counter type="INSTRUCTION" missed="7" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
-<counter type="INSTRUCTION" missed="14" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-<counter type="METHOD" missed="2" covered="0"/>
-</class>
-<sourcefile name="InternationalizationModule.kt">
-<line nr="8" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="9" mi="7" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="14" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</sourcefile>
-<counter type="INSTRUCTION" missed="14" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-<counter type="METHOD" missed="2" covered="0"/>
-<counter type="CLASS" missed="1" covered="0"/>
-</package>
 <package name="network/marsys/smarthome/shared/data/authentication">
 <class name="network/marsys/smarthome/shared/data/authentication/AuthenticateUseCaseImpl" sourcefilename="AuthenticateUseCaseImpl.kt">
 <method name="invoke" desc="(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
@@ -19559,9 +19292,9 @@
 <counter type="METHOD" missed="11" covered="0"/>
 <counter type="CLASS" missed="2" covered="0"/>
 </package>
-<counter type="INSTRUCTION" missed="37682" covered="711"/>
-<counter type="BRANCH" missed="617" covered="40"/>
-<counter type="LINE" missed="6613" covered="106"/>
-<counter type="METHOD" missed="1432" covered="36"/>
-<counter type="CLASS" missed="649" covered="27"/>
+<counter type="INSTRUCTION" missed="36248" covered="1996"/>
+<counter type="BRANCH" missed="560" covered="121"/>
+<counter type="LINE" missed="6393" covered="305"/>
+<counter type="METHOD" missed="1373" covered="71"/>
+<counter type="CLASS" missed="629" covered="40"/>
 </report>

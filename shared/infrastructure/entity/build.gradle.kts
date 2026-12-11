@@ -48,6 +48,7 @@ kotlin {
 
         commonTest.dependencies {
             implementation(libs.kotlin.expect.core)
+            implementation(libs.kotlinx.coroutines.test)
 
             implementation(libs.ktor.client.mock)
 

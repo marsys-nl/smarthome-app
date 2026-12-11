@@ -4,8 +4,10 @@ package network.marsys.smarthome.shared.data.demo
 
 import network.marsys.smarthome.domain.TranslationKey
 import network.marsys.smarthome.domain.capability.Brightness
+import network.marsys.smarthome.domain.capability.Capability
 import network.marsys.smarthome.domain.capability.Capability.Companion.optional
 import network.marsys.smarthome.domain.capability.Capability.Companion.required
+import network.marsys.smarthome.domain.capability.Capability.Origin
 import network.marsys.smarthome.domain.capability.ChildLock
 import network.marsys.smarthome.domain.capability.MeasureTemperature
 import network.marsys.smarthome.domain.capability.Movement
@@ -150,7 +152,7 @@ object DemoData {
             state = Thermostat.State.Known(
                 onOff = required(OnOff(current = false)),
                 mode = required(ThermostatMode(current = ThermostatMode.Mode.Heat)),
-                status = required(ThermostatStatus(current = ThermostatStatus.Status.Off)),
+                status = required(ThermostatStatus(current = ThermostatStatus.Status.Off), Origin.Computed),
                 temperatures = Thermostat.Temperatures(
                     current = required(MeasureTemperature(current = 18.celsius) with TemperatureType.Current),
                     target = required(TargetTemperature(current = 22.celsius)),
@@ -166,7 +168,7 @@ object DemoData {
             state = Thermostat.State.Known(
                 onOff = required(OnOff(current = true)),
                 mode = required(ThermostatMode(current = ThermostatMode.Mode.Auto)),
-                status = required(ThermostatStatus(current = ThermostatStatus.Status.Heating)),
+                status = required(ThermostatStatus(current = ThermostatStatus.Status.Heating), Origin.Computed),
                 temperatures = Thermostat.Temperatures(
                     current = required(MeasureTemperature(current = 18.celsius) with TemperatureType.Current),
                     target = required(TargetTemperature(current = 22.celsius)),
@@ -191,7 +193,7 @@ object DemoData {
                         ),
                     ),
                 ),
-                status = required(ThermostatStatus(current = ThermostatStatus.Status.Heating)),
+                status = required(ThermostatStatus(current = ThermostatStatus.Status.Heating), Origin.Computed),
                 temperatures = Thermostat.Temperatures(
                     current = required(MeasureTemperature(current = 19.celsius) with TemperatureType.Current),
                     target = required(TargetTemperature(current = 21.celsius)),
@@ -231,7 +233,7 @@ object DemoData {
             ),
             state = Blind.State.Known(
                 control = Cover.Control(
-                    opened = required(Opened(current = false)),
+                    opened = required(Opened(current = false), Origin.Computed),
                     position = optional(Position(current = 0.percent)),
                     movement = optional(Movement(current = Movement.Direction.Idle)),
                 ),
@@ -257,7 +259,7 @@ object DemoData {
             ),
             state = Shutter.State.Known(
                 control = Cover.Control(
-                    opened = required(Opened(current = true)),
+                    opened = required(Opened(current = true), Origin.Computed),
                     position = optional(Position(current = 50.percent)),
                 ),
             ),
