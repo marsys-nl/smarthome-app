@@ -30,6 +30,8 @@ kotlin {
                     ?.let { minorApiLevel = it }
             }
         }
+
+        withHostTest {}
     }
 
     listOf(

@@ -46,6 +46,8 @@ kotlin {
                     ?.let { minorApiLevel = it }
             }
         }
+
+        withHostTest {}
     }
 
     iosArm64()

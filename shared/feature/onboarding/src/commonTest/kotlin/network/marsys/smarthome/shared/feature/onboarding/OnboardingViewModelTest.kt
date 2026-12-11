@@ -48,6 +48,7 @@ val OnboardingViewModelTest by testSuite {
                 appearancePreferencesRepository = it.get(),
                 applicationConfigurationRepository = it.get(),
                 validateBackendUriUseCase = it.get(),
+                coroutineScope = testScope,
             )
 
             expectThat(viewModel.configuration.value)

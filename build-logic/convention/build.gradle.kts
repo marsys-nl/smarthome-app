@@ -31,5 +31,10 @@ gradlePlugin {
             id = "${packageName}.detekt"
             implementationClass = "${packageName}.ApplyDetektPlugin"
         }
+
+        register("koverBaseline") {
+            id = "${packageName}.kover-baseline"
+            implementationClass = "${packageName}.KoverBaselinePlugin"
+        }
     }
 }
