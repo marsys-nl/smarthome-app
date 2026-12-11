@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import network.marsys.smarthome.shared.application.hub.CapabilityUpdatedHandler
+import network.marsys.smarthome.shared.application.hub.EntityUpdatedHandler
 import network.marsys.smarthome.shared.application.hub.EstablishConnectionUseCaseImpl
 import network.marsys.smarthome.shared.application.hub.ObserveConnectionUseCaseImpl
 import network.marsys.smarthome.shared.application.hub.SmartHomeEventHandler
@@ -27,6 +28,14 @@ val applicationHubModule = module {
         CapabilityUpdatedHandler(
             entityCapabilityUpdater = get(),
             synchronizeEntitiesUseCase = get(),
+        )
+    } binds arrayOf(
+        SmartHomeEventHandler::class,
+    )
+
+    single {
+        EntityUpdatedHandler(
+            updater = get(),
         )
     } binds arrayOf(
         SmartHomeEventHandler::class,

@@ -41,5 +41,17 @@ kotlin {
 
             implementation(libs.marsys.smarthome.domain)
         }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.expect.core)
+
+            implementation(libs.test.balloon.core)
+        }
+
+        named("androidHostTest") {
+            dependencies {
+                implementation(libs.junit4)
+            }
+        }
     }
 }
