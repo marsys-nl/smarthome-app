@@ -20,6 +20,8 @@ jobs:
         steps:
             - name: Checkout
               uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
 
             - name: Set up JDK 21
               uses: actions/setup-java@v6
@@ -52,3 +54,28 @@ jobs:
                   KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
                   KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
                   KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+            - name: Verify code coverage
+              id: code-coverage
+              shell: bash
+              env:
+                  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+                  KEYSTORE_PATH: ${{ runner.temp }}/upload-keystore.jks
+                  KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+                  KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+                  KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+              run: |
+                  args=()
+
+                  if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+                    mkdir -p build/coverage
+
+                    git show "${BASE_SHA}:gradle/coverage/baseline.xml" \
+                      > build/coverage/reference-baseline.xml
+
+                    args+=(
+                      "-PcoverageReferenceFile=build/coverage/reference-baseline.xml"
+                    )
+                  fi
+
+                  ./gradlew :koverVerify "${args[@]}"
