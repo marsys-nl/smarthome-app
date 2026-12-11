@@ -445,7 +445,7 @@ private fun IdleTemperatureControlSectionPreview(
             measureTemperature = TemperatureControlSectionPreviewData.measurement,
             targetTemperature = TemperatureControlSectionPreviewData.target(value = 22.5.celsius),
             thermostatStatus = TemperatureControlSectionPreviewData.status(
-                targetTemperature = TemperatureControlSectionPreviewData.target(value = 22.5.celsius),
+                status = ThermostatStatus.Status.Idle,
             ),
             onAction = {},
             range = (-30).celsius..50.celsius,
@@ -465,7 +465,9 @@ private fun HeatingTemperatureControlSectionPreview(
             entity = TemperatureControlSectionPreviewData.identifier,
             measureTemperature = TemperatureControlSectionPreviewData.measurement,
             targetTemperature = TemperatureControlSectionPreviewData.target(),
-            thermostatStatus = TemperatureControlSectionPreviewData.status(),
+            thermostatStatus = TemperatureControlSectionPreviewData.status(
+                status = ThermostatStatus.Status.Heating,
+            ),
             onAction = {},
             range = (-30).celsius..50.celsius,
         )
@@ -485,7 +487,7 @@ private fun CoolingTemperatureControlSectionPreview(
             measureTemperature = TemperatureControlSectionPreviewData.measurement,
             targetTemperature = TemperatureControlSectionPreviewData.target(value = 16.celsius),
             thermostatStatus = TemperatureControlSectionPreviewData.status(
-                targetTemperature = TemperatureControlSectionPreviewData.target(value = 16.celsius),
+                status = ThermostatStatus.Status.Cooling,
             ),
             onAction = {},
             range = (-30).celsius..50.celsius,
@@ -505,7 +507,9 @@ private fun SmallRangeTemperatureControlSectionPreview(
             entity = TemperatureControlSectionPreviewData.identifier,
             measureTemperature = TemperatureControlSectionPreviewData.measurement,
             targetTemperature = TemperatureControlSectionPreviewData.target(),
-            thermostatStatus = TemperatureControlSectionPreviewData.status(),
+            thermostatStatus = TemperatureControlSectionPreviewData.status(
+                status = ThermostatStatus.Status.Heating,
+            ),
             onAction = {},
             range = 15.celsius..30.celsius,
         )
@@ -527,9 +531,7 @@ private fun OutOfRangeTemperatureControlSectionPreview(
             entity = TemperatureControlSectionPreviewData.identifier,
             measureTemperature = measureTemperature,
             targetTemperature = null,
-            thermostatStatus = TemperatureControlSectionPreviewData.status(
-                measureTemperature = measureTemperature,
-            ),
+            thermostatStatus = null,
             onAction = {},
             range = 15.celsius..30.celsius,
         )
@@ -543,20 +545,6 @@ private object TemperatureControlSectionPreviewData {
     fun target(value: Quantity<Dimension.Temperature> = 25.celsius) =
         TargetTemperature(current = value)
 
-    fun mode(value: ThermostatMode.Mode = ThermostatMode.Mode.Auto) =
-        ThermostatMode(current = value)
-
-    fun status(
-        measureTemperature: MeasureTemperature = measurement,
-        targetTemperature: TargetTemperature = target(),
-        mode: ThermostatMode = mode(),
-    ): ThermostatStatus = ThermostatStatus(
-        current = ThermostatStatus.Status.Idle,
-//            ThermostatStatus.compute(
-//                onOff = OnOff(current = true),
-//                mode = mode,
-//                targetTemperature = targetTemperature.current,
-//                currentTemperature = measureTemperature.current,
-//            ),
-    )
+    fun status(status: ThermostatStatus.Status): ThermostatStatus =
+        ThermostatStatus(current = status)
 }
