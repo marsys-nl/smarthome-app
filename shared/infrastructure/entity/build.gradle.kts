@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.multiplatform.library)
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.marsys.smarthome.detekt)
+    alias(libs.plugins.test.balloon)
 }
 
 group = "network.marsys.smarthome.shared.infrastructure.entity"
@@ -43,6 +44,20 @@ kotlin {
 
             implementation(libs.marsys.smarthome.api)
             implementation(libs.marsys.smarthome.domain)
+        }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.expect.core)
+
+            implementation(libs.ktor.client.mock)
+
+            implementation(libs.test.balloon.core)
+        }
+
+        named("androidHostTest") {
+            dependencies {
+                implementation(libs.junit4)
+            }
         }
     }
 }

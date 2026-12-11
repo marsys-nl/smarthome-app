@@ -25,6 +25,7 @@ import network.marsys.smarthome.domain.capability.with
 import network.marsys.smarthome.domain.entity.Entity
 import network.marsys.smarthome.domain.entity.EntityIdentifier
 import network.marsys.smarthome.shared.application.hub.ports.outbound.EntityCapabilityUpdater
+import network.marsys.smarthome.shared.application.hub.ports.outbound.EntityUpdater
 import network.marsys.smarthome.shared.data.entity.ports.inbound.EntitySynchronization
 import network.marsys.smarthome.shared.data.entity.ports.outbound.EntityDataSource
 import network.marsys.smarthome.shared.domain.entity.update
@@ -34,7 +35,10 @@ import network.marsys.smarthome.shared.library.core.Result.Companion.succeed
 
 internal class SmartHomeEntityDataSource(
     private val client: HttpClient,
-) : EntityDataSource, EntitySynchronization, EntityCapabilityUpdater {
+) : EntityDataSource,
+    EntitySynchronization,
+    EntityCapabilityUpdater,
+    EntityUpdater {
     override val entities: StateFlow<Collection<Entity>>
         field = MutableStateFlow(emptyList())
 
@@ -119,6 +123,13 @@ internal class SmartHomeEntityDataSource(
                     }
                 }
             }
+        }
+    }
+
+    override suspend fun update(entity: Entity) {
+        entities.update { current ->
+            (listOf(entity) + current)
+                .distinctBy { it.identifier }
         }
     }
 

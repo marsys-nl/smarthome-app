@@ -49,6 +49,12 @@ kover {
                 annotatedBy.addAll(
                     "androidx.compose.runtime.Composable",
                 )
+
+                // Don't include dependency injection code in coverage reports
+                classes(
+                    "*.di.*",
+                    $$$"*$$inlined$inject$default*",
+                )
             }
         }
 

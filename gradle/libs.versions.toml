@@ -30,6 +30,8 @@ jetbrains-compose = "1.13.0"
 
 jvm-toolchain = "21"
 
+junit4 = "4.13.2"
+
 koin = "4.2.2"
 
 kotlin = "2.5.0"
@@ -71,6 +73,8 @@ compose-unstyled-toggle-switch = { group = "com.composables", name = "composeuns
 
 detekt = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 detekt-compose-rules = { group = "io.nlopez.compose.rules", name = "detekt", version.ref = "detekt-compose-rules" }
+
+junit4 = { module = "junit:junit", version.ref = "junit4" }
 
 koin-compose = { group = "io.insert-koin", name = "koin-compose", version.ref = "koin" }
 koin-compose-viewmodel = { group = "io.insert-koin", name = "koin-compose-viewmodel", version.ref = "koin" }
