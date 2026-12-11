@@ -120,5 +120,6 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 
 marsys-smarthome-detekt = { id = "network.marsys.conventions.detekt" }
 marsys-smarthome-apply-ios-version = { id = "network.marsys.conventions.apply-ios-version" }
+marsys-smarthome-kover-baseline = { id = "network.marsys.conventions.kover-baseline" }
 
 test-balloon = { id = "de.infix.testBalloon", version.ref = "test-balloon" }

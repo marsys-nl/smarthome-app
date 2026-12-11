@@ -27,6 +27,8 @@ kotlin {
         minSdk = libs.versions.android.sdk.min.get().toInt()
 
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
+
+        withHostTest {}
     }
 
     iosArm64()

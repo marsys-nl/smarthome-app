@@ -25,6 +25,8 @@ kotlin {
         }
 
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
+
+        withHostTest {}
     }
 
     iosArm64()

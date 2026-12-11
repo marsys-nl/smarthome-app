@@ -14,6 +14,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.marsys.smarthome.apply.ios.version) apply false
     alias(libs.plugins.marsys.smarthome.detekt) apply false
+    alias(libs.plugins.marsys.smarthome.kover.baseline) apply true
     alias(libs.plugins.test.balloon) apply false
 }
 
@@ -51,18 +52,30 @@ kover {
             }
         }
 
-        verify {
-            rule {
-                groupBy.set(GroupingEntityType.CLASS)
-
-                minBound(
-                    minValue = 100,
-                    coverageUnits = CoverageUnit.BRANCH,
-                    aggregationForGroup = AggregationType.COVERED_PERCENTAGE,
-                )
-            }
-        }
+//        verify {
+//            rule {
+//                groupBy.set(GroupingEntityType.CLASS)
+//
+//                minBound(
+//                    minValue = 100,
+//                    coverageUnits = CoverageUnit.BRANCH,
+//                    aggregationForGroup = AggregationType.COVERED_PERCENTAGE,
+//                )
+//            }
+//        }
     }
+}
+
+koverBaseline {
+    reportFile.set(kover.reports.total.xml.xmlFile)
+
+    providers.gradleProperty("coverageReferenceFile")
+        .orNull
+        ?.let {
+            referenceBaselineFile.set(
+                layout.projectDirectory.file(it),
+            )
+        }
 }
 
 subprojects {
