@@ -16,7 +16,6 @@ import kotlinx.coroutines.launch
 import network.marsys.smarthome.domain.capability.Brightness
 import network.marsys.smarthome.domain.capability.Capability
 import network.marsys.smarthome.domain.capability.ChildLock
-import network.marsys.smarthome.domain.capability.MeasureTemperature
 import network.marsys.smarthome.domain.capability.Movement
 import network.marsys.smarthome.domain.capability.OnOff
 import network.marsys.smarthome.domain.capability.Opened
@@ -24,7 +23,9 @@ import network.marsys.smarthome.domain.capability.Position
 import network.marsys.smarthome.domain.capability.ScheduledMode
 import network.marsys.smarthome.domain.capability.TargetTemperature
 import network.marsys.smarthome.domain.capability.ThermostatMode
+import network.marsys.smarthome.domain.capability.ThermostatStatus
 import network.marsys.smarthome.domain.capability.WindowDetection
+import network.marsys.smarthome.domain.capability.with
 import network.marsys.smarthome.domain.entity.Cover
 import network.marsys.smarthome.domain.entity.Entity
 import network.marsys.smarthome.domain.entity.EntityIdentifier
@@ -60,6 +61,7 @@ internal class DemoEntityDataSource(
             }
             .distinctUntilChanged()
 
+    @Suppress("ReturnCount")
     override suspend fun execute(action: Entity.Action) {
         val entity = entities.value.firstOrNull { it.identifier == action.entity } ?: return
 
@@ -74,11 +76,21 @@ internal class DemoEntityDataSource(
             else -> return
         }
 
-        entities.replace(
-            replacement = entity.update {
-                it.updateWith(capability)
-            },
-        )
+        val current = entity.state.find(
+            query = capability.type with capability.context,
+        ) ?: return
+
+        if (current.control == Capability.Control.Controllable) {
+            entities.replace(
+                replacement = entity.update {
+                    it.updateWith(capability)
+                },
+            )
+
+            if (action is Movement.Move) {
+                setupCoverSimulation(action)
+            }
+        }
     }
 
     private fun executeChildLockCapabilityAction(action: ChildLock.Toggle) = when (action) {
@@ -90,8 +102,6 @@ internal class DemoEntityDataSource(
         is Movement.Move.Close -> Movement(current = Movement.Direction.Closing)
         is Movement.Move.Open -> Movement(current = Movement.Direction.Opening)
         is Movement.Move.Stop -> Movement(current = Movement.Direction.Idle)
-    }.also {
-        setupCoverSimulation(action)
     }
 
     private fun executeOnOffCapabilityAction(action: OnOff.Toggle) = when (action) {
@@ -130,42 +140,69 @@ internal class DemoEntityDataSource(
             while (true) {
                 delay(SIMULATION_TICK)
 
-                entities.value.filterIsInstance<Thermostat>()
+                entities.value
+                    .filterIsInstance<Thermostat>()
                     .forEach { thermostat ->
-                        val thermostatState = thermostat.state as? Thermostat.State.Known ?: return@forEach
-
-                        val onOff = thermostatState.onOff.value
-                        val measured = thermostatState.temperatures.current.value
-                        val target = thermostatState.temperatures.target.value
-                        val mode = thermostatState.mode.value
-
-                        if (onOff.current && measured.current != target.current) {
-                            val step = randomizer.nextDouble(0.005, 0.02).celsius
-
-                            val adjusted = when {
-                                measured.current < target.current && mode.supports(ThermostatMode.Mode.Heat) ->
-                                    minOf(measured.current + step, target.current)
-
-                                measured.current > target.current && mode.supports(ThermostatMode.Mode.Cool) ->
-                                    maxOf(measured.current - step, target.current)
-
-                                else -> measured.current
-                            }
-
-                            entities.replace(
-                                replacement = thermostat.update {
-                                    it.updateWith(
-                                        capability = MeasureTemperature(
-                                            current = adjusted.coerceIn(target.configuration.range),
-                                            context = Thermostat.TemperatureType.Current,
-                                        ),
-                                    )
-                                },
-                            )
-                        }
+                        applyThermostatSimulation(thermostat)
                     }
             }
         }
+    }
+
+    private fun applyThermostatSimulation(entity: Thermostat) {
+        val state = entity.state as? Thermostat.State.Known ?: return
+
+        val onOff = state.onOff.value
+        val measured = state.temperatures.current.value
+        val target = state.temperatures.target.value
+        val mode = state.mode.value
+
+        val status = when {
+            !onOff.current ->
+                ThermostatStatus.Status.Off
+
+            measured.current < target.current &&
+                mode.current in setOf(ThermostatMode.Mode.Heat, ThermostatMode.Mode.Auto) ->
+                ThermostatStatus.Status.Heating
+
+            measured.current > target.current &&
+                mode.current in setOf(ThermostatMode.Mode.Cool, ThermostatMode.Mode.Auto) ->
+                ThermostatStatus.Status.Cooling
+
+            else ->
+                ThermostatStatus.Status.Idle
+        }
+
+        val step = randomizer.nextDouble(0.005, 0.02).celsius
+
+        val adjusted = when (status) {
+            ThermostatStatus.Status.Heating ->
+                minOf(measured.current + step, target.current)
+
+            ThermostatStatus.Status.Cooling ->
+                maxOf(measured.current - step, target.current)
+
+            else -> measured.current
+        }
+
+        val updatedStatus = when {
+            onOff.current && adjusted == target.current ->
+                ThermostatStatus.Status.Idle
+
+            else -> status
+        }
+
+        entities.replace(
+            replacement = entity.update {
+                it.updateWith(
+                    capability = measured.copy(current = adjusted),
+                ).updateWith(
+                    capability = state.status.value.copy(
+                        current = updatedStatus,
+                    ),
+                )
+            },
+        )
     }
 
     private fun applyRecurringSimulations() {
@@ -173,11 +210,15 @@ internal class DemoEntityDataSource(
             while (true) {
                 delay(SIMULATION_TICK)
 
-                simulations.forEach { (_, action) ->
-                    val entity = entities.value.firstOrNull { it.identifier == action.entity } ?: return@forEach
+                simulations.values.toList().forEach { action ->
+                    val entity = entities.value
+                        .firstOrNull { it.identifier == action.entity }
+                        ?: return@forEach
 
                     when (entity) {
-                        is Cover if action is Movement.Move -> applyCoverSimulation(entity, action)
+                        is Cover if action is Movement.Move ->
+                            applyCoverSimulation(entity, action)
+
                         else -> Unit
                     }
                 }
@@ -190,24 +231,27 @@ internal class DemoEntityDataSource(
             simulations.remove(entity.identifier)
         }
 
-        val movement = coverState.control.movement as? Capability.Available<Movement> ?: return run {
+        val control = coverState.control
+        val movement = control.movement as? Capability.Available<Movement> ?: return run {
             simulations.remove(entity.identifier)
         }
 
-        val capabilities: List<Capability<*, *>> = listOf()
-//            when (val control = coverState.control) {
-//                is Cover.Control.WithPosition -> determineUpdatedCapabilitiesWithPosition(
-//                    movement = movement.value,
-//                    position = control.position.value,
-//                    action = action,
-//                )
-//
-//                is Cover.Control.WithoutPosition -> determineUpdatedCapabilitiesWithoutPosition(
-//                    movement = movement.value,
-//                    opened = control.opened.value,
-//                    action = action,
-//                )
-//            }
+        val capabilities = when (val position = control.position) {
+            is Capability.Available ->
+                determineUpdatedCapabilitiesWithPosition(
+                    movement = movement.value,
+                    position = position.value,
+                    opened = control.opened.value,
+                    action = action,
+                )
+
+            Capability.Unsupported ->
+                determineUpdatedCapabilitiesWithoutPosition(
+                    movement = movement.value,
+                    opened = control.opened.value,
+                    action = action,
+                )
+        }
 
         entities.replace(
             replacement = entity.update { state ->
@@ -227,6 +271,7 @@ internal class DemoEntityDataSource(
     private fun determineUpdatedCapabilitiesWithPosition(
         movement: Movement,
         position: Position,
+        opened: Opened,
         action: Movement.Move,
     ): List<Capability<*, *>> {
         val updatedPosition = when (action) {
@@ -244,13 +289,22 @@ internal class DemoEntityDataSource(
         }
 
         val updatedMovement = when {
-            updatedPosition.current == 0.percent || updatedPosition.current == 100.percent ->
-                Movement(current = Movement.Direction.Idle)
+            updatedPosition.current == 0.percent ||
+                updatedPosition.current == 100.percent ->
+                movement.copy(current = Movement.Direction.Idle)
 
             else -> movement
         }
 
-        return listOf(updatedPosition, updatedMovement)
+        val updatedOpened = opened.copy(
+            current = updatedPosition.current > 0.percent,
+        )
+
+        return listOf(
+            updatedPosition,
+            updatedMovement,
+            updatedOpened,
+        )
     }
 
     @Suppress("FunctionNameMaxLength")
@@ -288,7 +342,6 @@ internal class DemoEntityDataSource(
     }
 
     companion object {
-        private const val DEFAULT_STOP_TIMEOUT_MILLIS = 5000L
         private val SIMULATION_TICK = 0.1.seconds
 
         private val randomizer = Random(seed = Clock.System.now().epochSeconds)
