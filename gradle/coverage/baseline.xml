@@ -16007,8 +16007,8 @@
 <counter type="METHOD" missed="2" covered="0"/>
 </class>
 <class name="network/marsys/smarthome/shared/modal/entity/section/TemperatureControlSectionPreviewData" sourcefilename="TemperatureControlSection.kt">
-<method name="mode" desc="(Lnetwork/marsys/smarthome/shared/modal/entity/section/TemperatureControlSectionPreviewData;Lnetwork/marsys/smarthome/domain/capability/ThermostatMode$Mode;)Lnetwork/marsys/smarthome/domain/capability/ThermostatMode;">
-<counter type="INSTRUCTION" missed="9" covered="0"/>
+<method name="status" desc="(Lnetwork/marsys/smarthome/domain/capability/ThermostatStatus$Status;)Lnetwork/marsys/smarthome/domain/capability/ThermostatStatus;">
+<counter type="INSTRUCTION" missed="8" covered="0"/>
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="1" covered="0"/>
 </method>
@@ -16017,25 +16017,10 @@
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="1" covered="0"/>
 </method>
-<method name="status" desc="(Lnetwork/marsys/smarthome/domain/capability/MeasureTemperature;Lnetwork/marsys/smarthome/domain/capability/TargetTemperature;Lnetwork/marsys/smarthome/domain/capability/ThermostatMode;)Lnetwork/marsys/smarthome/domain/capability/ThermostatStatus;">
-<counter type="INSTRUCTION" missed="9" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="2" covered="0"/>
-</method>
-<method name="mode" desc="(Lnetwork/marsys/smarthome/domain/capability/ThermostatMode$Mode;)Lnetwork/marsys/smarthome/domain/capability/ThermostatMode;">
-<counter type="INSTRUCTION" missed="9" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="1" covered="0"/>
-</method>
 <method name="target" desc="(Lnetwork/marsys/smarthome/domain/unit/Quantity;)Lnetwork/marsys/smarthome/domain/capability/TargetTemperature;">
 <counter type="INSTRUCTION" missed="9" covered="0"/>
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="1" covered="0"/>
-</method>
-<method name="status" desc="(Lnetwork/marsys/smarthome/shared/modal/entity/section/TemperatureControlSectionPreviewData;Lnetwork/marsys/smarthome/domain/capability/MeasureTemperature;Lnetwork/marsys/smarthome/domain/capability/TargetTemperature;Lnetwork/marsys/smarthome/domain/capability/ThermostatMode;)Lnetwork/marsys/smarthome/domain/capability/ThermostatStatus;">
-<counter type="INSTRUCTION" missed="14" covered="0"/>
-<counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="3" covered="0"/>
 </method>
 <method name="getMeasurement" desc="()Lnetwork/marsys/smarthome/domain/capability/MeasureTemperature;">
 <counter type="INSTRUCTION" missed="12" covered="0"/>
@@ -16047,10 +16032,10 @@
 <counter type="BRANCH" missed="0" covered="0"/>
 <counter type="LINE" missed="1" covered="0"/>
 </method>
-<counter type="INSTRUCTION" missed="78" covered="0"/>
+<counter type="INSTRUCTION" missed="45" covered="0"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="11" covered="0"/>
-<counter type="METHOD" missed="8" covered="0"/>
+<counter type="LINE" missed="5" covered="0"/>
+<counter type="METHOD" missed="5" covered="0"/>
 </class>
 <class name="network/marsys/smarthome/shared/modal/entity/section/TemperatureGaugeColors" sourcefilename="TemperatureControlSection.kt">
 <method name="&lt;init&gt;" desc="(Landroidx/compose/ui/graphics/Brush;Ljava/util/List;)V">
@@ -16176,20 +16161,14 @@
 <line nr="423" mi="6" ci="0" mb="0" cb="0"/>
 <line nr="424" mi="4" ci="0" mb="0" cb="0"/>
 <line nr="426" mi="1" ci="0" mb="0" cb="0"/>
-<line nr="540" mi="4" ci="0" mb="0" cb="0"/>
-<line nr="542" mi="12" ci="0" mb="0" cb="0"/>
-<line nr="543" mi="12" ci="0" mb="0" cb="0"/>
-<line nr="544" mi="9" ci="0" mb="0" cb="0"/>
+<line nr="542" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="544" mi="12" ci="0" mb="0" cb="0"/>
+<line nr="545" mi="12" ci="0" mb="0" cb="0"/>
 <line nr="546" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="547" mi="9" ci="0" mb="0" cb="0"/>
-<line nr="550" mi="2" ci="0" mb="0" cb="0"/>
-<line nr="551" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="552" mi="6" ci="0" mb="0" cb="0"/>
-<line nr="553" mi="7" ci="0" mb="0" cb="0"/>
-<line nr="554" mi="2" ci="0" mb="0" cb="0"/>
-<counter type="INSTRUCTION" missed="290" covered="0"/>
+<line nr="549" mi="8" ci="0" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="257" covered="0"/>
 <counter type="BRANCH" missed="0" covered="0"/>
-<counter type="LINE" missed="55" covered="0"/>
+<counter type="LINE" missed="49" covered="0"/>
 </sourcefile>
 <sourcefile name="SystemStatisticsSection.kt">
 <line nr="81" mi="4" ci="0" mb="0" cb="0"/>
@@ -16259,10 +16238,10 @@
 <counter type="BRANCH" missed="2" covered="0"/>
 <counter type="LINE" missed="19" covered="0"/>
 </sourcefile>
-<counter type="INSTRUCTION" missed="472" covered="0"/>
+<counter type="INSTRUCTION" missed="439" covered="0"/>
 <counter type="BRANCH" missed="8" covered="0"/>
-<counter type="LINE" missed="98" covered="0"/>
-<counter type="METHOD" missed="31" covered="0"/>
+<counter type="LINE" missed="92" covered="0"/>
+<counter type="METHOD" missed="28" covered="0"/>
 <counter type="CLASS" missed="12" covered="0"/>
 </package>
 <package name="network/marsys/smarthome/shared/library/design/domain">
@@ -19292,9 +19271,9 @@
 <counter type="METHOD" missed="11" covered="0"/>
 <counter type="CLASS" missed="2" covered="0"/>
 </package>
-<counter type="INSTRUCTION" missed="36248" covered="1996"/>
+<counter type="INSTRUCTION" missed="36215" covered="1996"/>
 <counter type="BRANCH" missed="560" covered="121"/>
-<counter type="LINE" missed="6393" covered="305"/>
-<counter type="METHOD" missed="1373" covered="71"/>
+<counter type="LINE" missed="6387" covered="305"/>
+<counter type="METHOD" missed="1370" covered="71"/>
 <counter type="CLASS" missed="629" covered="40"/>
 </report>
