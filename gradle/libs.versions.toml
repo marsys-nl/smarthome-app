@@ -24,7 +24,7 @@ build-konfig = "0.24.1"
 compose-unstyled = "2.10.2"
 
 detekt = "2.0.0-alpha.7"
-detekt-compose-rules = "0.6.10"
+detekt-compose-rules = "0.7.0"
 
 jetbrains-compose = "1.13.0"
 
@@ -42,7 +42,7 @@ kotlinx-coroutines = "1.11.0"
 kotlinx-datetime = "0.8.0"
 kotlinx-serialization = "1.13.0"
 
-ktlint = "1.8.0"
+ktlint = "2.0.0"
 
 ktor = "3.6.2"
 
@@ -87,7 +87,7 @@ kotlinx-collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotli
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-datetime" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 
-ktlint = { group = "com.pinterest.ktlint", name = "ktlint-cli", version.ref = "ktlint" }
+ktlint = { group = "io.github.ktlint.core", name = "ktlint-cli", version.ref = "ktlint" }
 
 ktor-client-auth = { group = "io.ktor", name = "ktor-client-auth", version.ref = "ktor" }
 ktor-client-cio = { group = "io.ktor", name = "ktor-client-cio", version.ref = "ktor" }
