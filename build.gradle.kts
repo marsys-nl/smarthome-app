@@ -1,8 +1,6 @@
-import kotlinx.kover.gradle.plugin.dsl.AggregationType
-import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
-import kotlinx.kover.gradle.plugin.dsl.GroupingEntityType
-
 plugins {
+    `java-base`
+
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.multiplatform.library) apply false
     alias(libs.plugins.build.konfig) apply false
@@ -96,7 +94,7 @@ tasks.register("ktlintCheck", JavaExec::class) {
     group = LifecycleBasePlugin.VERIFICATION_GROUP
     description = "Check Kotlin code style"
     classpath = ktlint
-    mainClass.set("com.pinterest.ktlint.Main")
+    mainClass.set("io.github.ktlint.core.Main")
     args(
         "**.kt",
         "**.kts",
