@@ -47,11 +47,7 @@ import network.marsys.smarthome.shared.feature.profile.profile.generated.resourc
 import network.marsys.smarthome.shared.feature.profile.profile.generated.resources.menu_item_notifications_title
 import network.marsys.smarthome.shared.feature.profile.profile.generated.resources.menu_item_reset_onboarding_description
 import network.marsys.smarthome.shared.feature.profile.profile.generated.resources.menu_item_reset_onboarding_title
-import network.marsys.smarthome.shared.feature.profile.profile.generated.resources.modal_cancel
 import network.marsys.smarthome.shared.feature.profile.profile.generated.resources.profile_header
-import network.marsys.smarthome.shared.feature.profile.profile.generated.resources.reset_onboarding_modal_accept
-import network.marsys.smarthome.shared.feature.profile.profile.generated.resources.reset_onboarding_modal_description
-import network.marsys.smarthome.shared.feature.profile.profile.generated.resources.reset_onboarding_modal_title
 import network.marsys.smarthome.shared.library.core.SmartHomeConfig
 import network.marsys.smarthome.shared.library.core.coroutines.collectEffectsWithLifecycle
 import network.marsys.smarthome.shared.library.core.coroutines.produceStateWithLifecycle
@@ -85,6 +81,11 @@ import network.marsys.smarthome.shared.library.design.theme.tokens.GradientKeyTo
 import network.marsys.smarthome.shared.library.design.theme.tokens.PaletteTokens
 import network.marsys.smarthome.shared.library.i18n.stringResource
 import network.marsys.smarthome.shared.library.navigation.NavigationDestination
+import network.marsys.smarthome.shared.library.resources.SmartHomeRes
+import network.marsys.smarthome.shared.library.resources.modal_cancel
+import network.marsys.smarthome.shared.library.resources.reset_onboarding_modal_accept
+import network.marsys.smarthome.shared.library.resources.reset_onboarding_modal_description
+import network.marsys.smarthome.shared.library.resources.reset_onboarding_modal_title
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -512,7 +513,7 @@ private fun ResetOnboardingModalBottomSheetContent(
         )
 
         Text(
-            text = stringResource(Res.string.reset_onboarding_modal_title),
+            text = stringResource(SmartHomeRes.string.reset_onboarding_modal_title),
             modifier = Modifier
                 .padding(bottom = 8.dp),
             lineHeight = 28.sp,
@@ -522,7 +523,7 @@ private fun ResetOnboardingModalBottomSheetContent(
         )
 
         Text(
-            text = stringResource(Res.string.reset_onboarding_modal_description),
+            text = stringResource(SmartHomeRes.string.reset_onboarding_modal_description),
             modifier = Modifier
                 .padding(bottom = 24.dp),
             lineHeight = 20.sp,
@@ -545,7 +546,7 @@ private fun ResetOnboardingModalBottomSheetContent(
                     .weight(1f),
             ) {
                 Text(
-                    text = stringResource(Res.string.reset_onboarding_modal_accept),
+                    text = stringResource(SmartHomeRes.string.reset_onboarding_modal_accept),
                 )
             }
         }
@@ -640,7 +641,7 @@ private fun ConfirmModalBottomSheetButtons(
                 .weight(1f),
         ) {
             Text(
-                text = stringResource(Res.string.modal_cancel),
+                text = stringResource(SmartHomeRes.string.modal_cancel),
             )
         }
 

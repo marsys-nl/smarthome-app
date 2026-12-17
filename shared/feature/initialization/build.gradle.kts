@@ -9,6 +9,7 @@ plugins {
 
 group = "network.marsys.smarthome.shared.feature.initialization"
 version = libs.versions.smarthome.app.name.get()
+
 kotlin {
     jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
@@ -39,6 +40,7 @@ kotlin {
         }
 
         commonMain.dependencies {
+            implementation(projects.common.annotations)
             implementation(projects.shared.domain.connection)
             implementation(projects.shared.domain.authentication)
             implementation(projects.shared.library.core)
@@ -52,9 +54,23 @@ kotlin {
 
             implementation(libs.compose.foundation)
             implementation(libs.compose.resources)
+            implementation(libs.compose.unstyled.modal.bottom.sheet)
             implementation(libs.compose.ui.tooling.preview)
 
             implementation(libs.koin.compose.viewmodel)
+        }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.expect.core)
+            implementation(libs.kotlinx.coroutines.test)
+
+            implementation(libs.test.balloon.core)
+        }
+
+        named("androidHostTest") {
+            dependencies {
+                implementation(libs.junit4)
+            }
         }
     }
 

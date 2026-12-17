@@ -18,15 +18,18 @@ import network.marsys.smarthome.shared.domain.connection.EstablishConnectionUseC
 import network.marsys.smarthome.shared.domain.connection.ObserveConnectionUseCase
 import network.marsys.smarthome.shared.domain.connection.SynchronizeEntitiesUseCase
 import network.marsys.smarthome.shared.library.core.Result
+import network.marsys.smarthome.shared.library.core.coroutines.SuspendingActionStateEffectMutator
 import network.marsys.smarthome.shared.library.core.coroutines.SuspendingActionStateMutator
 import network.marsys.smarthome.shared.library.core.coroutines.handle
+import network.marsys.smarthome.shared.library.core.coroutines.suspendingActionStateEffectMutator
 import network.marsys.smarthome.shared.library.core.coroutines.suspendingActionStateMutator
 import network.marsys.smarthome.shared.library.store.ApplicationConfigurationRepository
 import network.marsys.smarthome.shared.library.store.model.ConnectionConfiguration
 import kotlin.time.Duration.Companion.seconds
 
+@Suppress("MaxLineLength")
 internal typealias InitializationStateHolder =
-    SuspendingActionStateMutator<InitializationScreenAction, InitializationScreenState>
+    SuspendingActionStateEffectMutator<InitializationScreenAction, InitializationScreenState, InitializationScreenEffect>
 
 class InitializationViewModel(
     private val applicationConfigurationRepository: ApplicationConfigurationRepository,
@@ -39,6 +42,7 @@ class InitializationViewModel(
 ) : ViewModel(viewModelScope = coroutineScope),
     InitializationStateHolder by initializationStateHolder(
         scope = coroutineScope,
+        applicationConfigurationRepository = applicationConfigurationRepository,
         observeConnectionUseCase = observeConnectionUseCase,
         initialize = { state ->
             state.initialize(
@@ -53,6 +57,7 @@ class InitializationViewModel(
 
 private fun initializationStateHolder(
     scope: CoroutineScope,
+    applicationConfigurationRepository: ApplicationConfigurationRepository,
     observeConnectionUseCase: ObserveConnectionUseCase,
     initialize: suspend (MutableInitializationScreenState) -> Unit,
 ): InitializationStateHolder {
@@ -66,7 +71,7 @@ private fun initializationStateHolder(
         }
     }
 
-    return scope.suspendingActionStateMutator(state = state) { state, actions ->
+    return scope.suspendingActionStateEffectMutator(state = state) { state, actions, emitter ->
         if (job?.isActive != true && state.current != InitializationScreenState.Done) {
             restart()
         }
@@ -86,6 +91,18 @@ private fun initializationStateHolder(
             keySelector = InitializationScreenAction::key,
         ) {
             when (val action = type()) {
+                is InitializationScreenAction.ConfirmResetInitialization -> action.flow.collect {
+                    applicationConfigurationRepository.setConnectionConfiguration(
+                        configuration = ConnectionConfiguration.Unconfigured,
+                    )
+                }
+
+                is InitializationScreenAction.ResetInitialization -> action.flow.collect {
+                    emitter.emit(
+                        effect = InitializationScreenEffect.DisplayConfirmResetInitializationDialog,
+                    )
+                }
+
                 is InitializationScreenAction.RetryInitialization -> action.flow.collect {
                     restart()
                 }
