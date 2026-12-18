@@ -1,5 +1,7 @@
 package network.smarthome.shared.library
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -16,6 +18,8 @@ import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import network.marsys.smarthome.shared.feature.onboarding.OnboardingScreenView
 import network.marsys.smarthome.shared.feature.onboarding.navigation.rememberNavBackStack
+import network.marsys.smarthome.shared.library.design.SmartHomeTheme
+import network.marsys.smarthome.shared.library.design.theme.tokens.ColorKeyToken
 import network.marsys.smarthome.shared.library.store.ApplicationConfigurationRepository
 import network.marsys.smarthome.shared.library.store.model.ConnectionConfiguration
 import network.smarthome.shared.library.main.MainScreenView
@@ -38,30 +42,34 @@ fun SmartHomeNavigation(
     var onboardingSessionKey by retain { mutableIntStateOf(0) }
 
     val configuration by applicationConfigurationRepository.connection
-        .collectAsStateWithLifecycle(initialValue = ConnectionConfiguration.Unconfigured)
+        .collectAsStateWithLifecycle(initialValue = null)
 
-    val initialScreen = when (configuration) {
+    val resolved = configuration ?: run {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(SmartHomeTheme.colors[ColorKeyToken.BackgroundPrimary]),
+        )
+        return
+    }
+
+    val targetScreen = when (resolved) {
         is ConnectionConfiguration.Unconfigured -> SmartHomeNavigationFlow.Onboarding
         else -> SmartHomeNavigationFlow.Main
     }
 
     val backStack = rememberNavBackStack<SmartHomeNavigationFlow>(
         configuration = config,
-        elements = arrayOf(initialScreen),
+        elements = arrayOf(targetScreen),
     )
 
-    LaunchedEffect(configuration) {
-        val targetScreen = when (configuration) {
-            is ConnectionConfiguration.Unconfigured -> SmartHomeNavigationFlow.Onboarding
-            else -> SmartHomeNavigationFlow.Main
-        }
-
+    LaunchedEffect(resolved) {
         if (backStack.lastOrNull() == targetScreen && backStack.size == 1) return@LaunchedEffect
 
         backStack.clear()
         backStack += targetScreen
 
-        if (configuration is ConnectionConfiguration.Unconfigured) {
+        if (resolved is ConnectionConfiguration.Unconfigured) {
             onboardingSessionKey++
         }
     }
