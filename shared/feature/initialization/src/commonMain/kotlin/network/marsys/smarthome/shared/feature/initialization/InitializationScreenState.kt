@@ -33,4 +33,10 @@ interface InitializationScreenState {
 
 sealed class InitializationScreenAction(val key: String) {
     data object RetryInitialization : InitializationScreenAction("RetryInitialization")
+    data object ResetInitialization : InitializationScreenAction("ResetInitialization")
+    data object ConfirmResetInitialization : InitializationScreenAction("ConfirmResetInitialization")
+}
+
+sealed interface InitializationScreenEffect {
+    data object DisplayConfirmResetInitializationDialog : InitializationScreenEffect
 }

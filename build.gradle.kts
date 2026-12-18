@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.compose.compiler) apply false
     alias(libs.plugins.compose.multiplatform) apply false
     alias(libs.plugins.detekt) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.kover) apply true
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.kotlin.serialization) apply false
@@ -44,14 +45,19 @@ kover {
                     "network.marsys.smarthome.shared.library.design.theme.ColorScheme",
                 )
 
-                annotatedBy.addAll(
-                    "androidx.compose.runtime.Composable",
-                )
+                // Exclude code annotated by @ExcludeFromCoverage and composables
+                annotatedBy("*.ExcludeFromCoverage", "*.Composable")
 
                 // Don't include dependency injection code in coverage reports
                 classes(
                     "*.di.*",
                     $$$"*$$inlined$inject$default*",
+                )
+
+                // Don't include generated and resource files
+                classes(
+                    "*.generated.resources.*",
+                    "*.shared.library.resources.*",
                 )
             }
         }

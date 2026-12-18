@@ -10,6 +10,7 @@ plugins {
 
 group = "network.marsys.smarthome.shared.feature.profile"
 version = libs.versions.smarthome.app.name.get()
+
 kotlin {
     jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 

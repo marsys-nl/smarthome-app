@@ -42,6 +42,7 @@ includeBuild("build-logic")
 
 include(
     ":app:android",
+    ":common:annotations",
     ":shared:application:hub",
     ":shared:data:authentication",
     ":shared:data:connection",
