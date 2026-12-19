@@ -21,7 +21,7 @@ androidx-window = "1.5.1"
 
 build-konfig = "0.24.1"
 
-compose-unstyled = "2.10.2"
+compose-unstyled = "2.11.0"
 
 detekt = "2.0.0-alpha.7"
 detekt-compose-rules = "0.7.0"
