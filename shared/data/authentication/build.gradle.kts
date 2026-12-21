@@ -42,5 +42,11 @@ kotlin {
 
             implementation(libs.test.balloon.core)
         }
+
+        named("androidHostTest") {
+            dependencies {
+                implementation(libs.junit4)
+            }
+        }
     }
 }

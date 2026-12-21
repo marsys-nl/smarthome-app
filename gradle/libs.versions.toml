@@ -2,7 +2,7 @@
 # year = major, month = minor
 # major * 100000, minor * 1000, patch * 1
 smarthome-app-code = "2612001"
-smarthome-app-name = "2026.12"
+smarthome-app-name = "2026.12-SNAPSHOT"
 
 smarthome-api = "2026.12.3"
 smarthome-domain = "2026.12.1-K2.4"

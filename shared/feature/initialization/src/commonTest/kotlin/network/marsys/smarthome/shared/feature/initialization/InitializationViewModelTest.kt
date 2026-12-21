@@ -159,6 +159,9 @@ val InitializationViewModelTest by testSuite(
 
                     expectThat(fixture.subject.state.current)
                         .isEqualTo(InitializationScreenState.Done)
+
+                    expectThat(fixture.invalidations)
+                        .isEqualTo(0)
                 }
             }
         }
@@ -241,16 +244,68 @@ val InitializationViewModelTest by testSuite(
                             InitializationScreenState.DownloadConfiguration,
                             InitializationScreenState.Authenticate,
                         )
+
+                    expectThat(fixture.invalidations)
+                        .isEqualTo(0)
                 }
             }
         }
 
-        test(name = "Failing to establish a connection should abort initialization") {
+        listOf(
+            EstablishConnectionUseCase.Reason.Unreachable,
+            EstablishConnectionUseCase.Reason.Timeout,
+            EstablishConnectionUseCase.Reason.Unknown,
+        ).forEach { reason ->
+            test(
+                name = "Failing to establish a connection ($reason) should abort " +
+                    "initialization without invalidating authentication",
+            ) {
+                runTest {
+                    val fixture = InitializationFixture(
+                        scope = this,
+                        establishConnection = {
+                            fail(with = reason)
+                        },
+                    )
+
+                    fixture.run {
+                        expectThat(fixture.subject.state.current)
+                            .isEqualTo(
+                                InitializationScreenState.Error(
+                                    step = InitializationScreenState.SynchronizeApplicationState,
+                                ),
+                            )
+
+                        expectThat(fixture.steps)
+                            .containsExactly(
+                                InitializationScreenState.CheckSystemHealth,
+                                InitializationScreenState.DownloadConfiguration,
+                                InitializationScreenState.Authenticate,
+                                InitializationScreenState.SynchronizeApplicationState,
+                            )
+
+                        expectThat(fixture.invalidations)
+                            .isEqualTo(0)
+                    }
+                }
+            }
+        }
+
+        test(
+            name = "Failing to establish an unauthorized connection should " +
+                "invalidate authentication and abort initialization",
+        ) {
             runTest {
+                val configuration = ConnectionConfiguration.Backend(
+                    uri = "https://example.com",
+                    apiKey = "api-key",
+                )
+
                 val fixture = InitializationFixture(
                     scope = this,
+                    configuration = configuration,
                     establishConnection = {
-                        fail(with = EstablishConnectionUseCase.Reason.Timeout)
+                        fail(with = EstablishConnectionUseCase.Reason.Unauthorized)
                     },
                 )
 
@@ -269,6 +324,12 @@ val InitializationViewModelTest by testSuite(
                             InitializationScreenState.Authenticate,
                             InitializationScreenState.SynchronizeApplicationState,
                         )
+
+                    expectThat(fixture.invalidations)
+                        .isEqualTo(1)
+
+                    expectThat(fixture.repository.connection.value)
+                        .isEqualTo(configuration)
                 }
             }
         }
@@ -397,6 +458,9 @@ val InitializationViewModelTest by testSuite(
 
                     expectThat(fixture.subject.state.current)
                         .isEqualTo(InitializationScreenState.Done)
+
+                    expectThat(fixture.invalidations)
+                        .isEqualTo(0)
                 }
             }
         }
@@ -452,6 +516,71 @@ val InitializationViewModelTest by testSuite(
                         expectThat(fixture.steps)
                             .isEmpty()
                     }
+                }
+            }
+        }
+
+        test(name = "Retrying initialization after an unauthorized connection should authenticate again") {
+            runTest {
+                var attempts = 0
+
+                val fixture = InitializationFixture(
+                    scope = this,
+                    establishConnection = {
+                        attempts++
+
+                        if (attempts == 1) {
+                            fail(with = EstablishConnectionUseCase.Reason.Unauthorized)
+                        } else {
+                            succeed(with = Unit)
+                        }
+                    },
+                )
+
+                fixture.run {
+                    expectThat(fixture.subject.state.current)
+                        .isEqualTo(
+                            InitializationScreenState.Error(
+                                step = InitializationScreenState.SynchronizeApplicationState,
+                            ),
+                        )
+
+                    expectThat(fixture.invalidations)
+                        .isEqualTo(1)
+
+                    fixture.steps.clear()
+
+                    fixture.subject.accept(
+                        InitializationScreenAction.RetryInitialization,
+                    )
+
+                    runCurrent()
+
+                    expectThat(fixture.subject.state.current)
+                        .isEqualTo(InitializationScreenState.Complete)
+
+                    expectThat(fixture.steps)
+                        .containsExactly(
+                            InitializationScreenState.CheckSystemHealth,
+                            InitializationScreenState.DownloadConfiguration,
+                            InitializationScreenState.Authenticate,
+                            InitializationScreenState.SynchronizeApplicationState,
+                        )
+
+                    expectThat(fixture.authentication.size)
+                        .isEqualTo(2)
+
+                    expectThat(fixture.invalidations)
+                        .isEqualTo(1)
+
+                    expectThat(attempts)
+                        .isEqualTo(2)
+
+                    advanceTimeBy(500.milliseconds)
+                    runCurrent()
+
+                    expectThat(fixture.subject.state.current)
+                        .isEqualTo(InitializationScreenState.Done)
                 }
             }
         }
