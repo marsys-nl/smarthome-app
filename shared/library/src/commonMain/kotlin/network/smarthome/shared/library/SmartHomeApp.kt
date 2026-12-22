@@ -49,6 +49,7 @@ private val viewModelModule = module {
             downloadConfigurationUseCase = get(),
             establishConnectionUseCase = get(),
             observeConnectionUseCase = get(),
+            invalidateAuthenticationUseCase = get(),
             coroutineScope = viewModelCoroutineScope(),
         )
     }

@@ -8,6 +8,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import network.marsys.smarthome.shared.domain.authentication.AuthenticateUseCase
+import network.marsys.smarthome.shared.domain.authentication.InvalidateAuthenticationUseCase
 import network.marsys.smarthome.shared.domain.connection.CheckSystemHealthUseCase
 import network.marsys.smarthome.shared.domain.connection.ConnectionState
 import network.marsys.smarthome.shared.domain.connection.DownloadConfigurationUseCase
@@ -38,6 +39,9 @@ internal class InitializationFixture(
     establishConnection: EstablishConnectionUseCase = {
         Result.succeed(with = Unit)
     },
+    invalidateAuthentication: InvalidateAuthenticationUseCase = {
+        Result.succeed(with = Unit)
+    },
 ) {
     val connection = MutableStateFlow<ConnectionState>(
         value = ConnectionState.Disconnected,
@@ -50,6 +54,9 @@ internal class InitializationFixture(
 
     val authentication: List<Pair<String, String>>
         field = mutableListOf<Pair<String, String>>()
+
+    var invalidations: Int = 0
+        private set
 
     val repository = FakeApplicationConfigurationRepository(
         connection = MutableStateFlow(value = configuration),
@@ -73,6 +80,10 @@ internal class InitializationFixture(
         establishConnectionUseCase = {
             steps += InitializationScreenState.SynchronizeApplicationState
             establishConnection.invoke()
+        },
+        invalidateAuthenticationUseCase = {
+            invalidations++
+            invalidateAuthentication.invoke()
         },
         observeConnectionUseCase = {
             connection

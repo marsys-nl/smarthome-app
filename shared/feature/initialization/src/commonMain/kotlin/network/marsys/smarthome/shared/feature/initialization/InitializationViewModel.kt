@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import network.marsys.smarthome.shared.domain.authentication.AuthenticateUseCase
+import network.marsys.smarthome.shared.domain.authentication.InvalidateAuthenticationUseCase
 import network.marsys.smarthome.shared.domain.connection.CheckSystemHealthUseCase
 import network.marsys.smarthome.shared.domain.connection.ConnectionState
 import network.marsys.smarthome.shared.domain.connection.DownloadConfigurationUseCase
@@ -37,6 +38,7 @@ class InitializationViewModel(
     private val checkSystemHealthUseCase: CheckSystemHealthUseCase,
     private val downloadConfigurationUseCase: DownloadConfigurationUseCase,
     private val establishConnectionUseCase: EstablishConnectionUseCase,
+    private val invalidateAuthenticationUseCase: InvalidateAuthenticationUseCase,
     private val observeConnectionUseCase: ObserveConnectionUseCase,
     coroutineScope: CoroutineScope,
 ) : ViewModel(viewModelScope = coroutineScope),
@@ -51,6 +53,7 @@ class InitializationViewModel(
                 checkSystemHealthUseCase = checkSystemHealthUseCase,
                 downloadConfigurationUseCase = downloadConfigurationUseCase,
                 establishConnectionUseCase = establishConnectionUseCase,
+                invalidateAuthenticationUseCase = invalidateAuthenticationUseCase,
             )
         },
     )
@@ -117,6 +120,7 @@ private suspend fun MutableInitializationScreenState.initialize(
     checkSystemHealthUseCase: CheckSystemHealthUseCase,
     downloadConfigurationUseCase: DownloadConfigurationUseCase,
     establishConnectionUseCase: EstablishConnectionUseCase,
+    invalidateAuthenticationUseCase: InvalidateAuthenticationUseCase,
 ) {
     val configuration = applicationConfigurationRepository.connection.first()
 
@@ -146,7 +150,14 @@ private suspend fun MutableInitializationScreenState.initialize(
             )
         }
 
-        stage(InitializationScreenState.SynchronizeApplicationState) {
+        stage(
+            step = InitializationScreenState.SynchronizeApplicationState,
+            onFailure = { reason ->
+                if (reason == EstablishConnectionUseCase.Reason.Unauthorized) {
+                    invalidateAuthenticationUseCase.invoke()
+                }
+            },
+        ) {
             establishConnectionUseCase.invoke()
         }
     }
@@ -174,15 +185,20 @@ class StageFailure(
 private class InitializationScope(
     private val state: MutableInitializationScreenState,
 ) {
-    suspend fun <T> stage(
+    suspend fun <T, R> stage(
         step: InitializationScreenState.Step,
-        block: suspend () -> Result<T, *>,
+        onFailure: suspend (R) -> Unit = {},
+        block: suspend () -> Result<T, R>,
     ): T {
         state.current = step
 
         return when (val result = block()) {
             is Result.Success -> result.value
-            is Result.Failure -> throw StageFailure(step = step)
+
+            is Result.Failure -> onFailure.invoke(result.value)
+                .let {
+                    throw StageFailure(step = step)
+                }
         }
     }
 }

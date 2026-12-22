@@ -54,6 +54,11 @@ kover {
                     $$$"*$$inlined$inject$default*",
                 )
 
+                // Don't include the general entry point
+                classes(
+                    "network.smarthome.shared.library.SmartHomeApp*",
+                )
+
                 // Don't include generated and resource files
                 classes(
                     "*.generated.resources.*",
